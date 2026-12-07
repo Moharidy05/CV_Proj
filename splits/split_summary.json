@@ -1,0 +1,27 @@
+{
+  "seed": 42,
+  "val_ratio": 0.2,
+  "total_images": 17264,
+  "part_a_classification": {
+    "train": 13811,
+    "val": 3453
+  },
+  "part_b_segmentation": {
+    "train": 13811,
+    "val": 3453
+  },
+  "part_c_detection": {
+    "train": 9142,
+    "val": 2289
+  },
+  "part_d_bird_fewshot": {
+    "train_images": 9138,
+    "val_images": 2293,
+    "train_classes": 156,
+    "val_classes": 39
+  },
+  "part_e_pet_recognition": {
+    "train": 4669,
+    "val": 1164
+  }
+}

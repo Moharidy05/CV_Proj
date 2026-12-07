@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+data/raw/
+checkpoints/
+outputs/
+*.pth
+*.pt
+*.onnx
+*.ckpt
+*.h5
+.ipynb_checkpoints/
+Thumbs.db
