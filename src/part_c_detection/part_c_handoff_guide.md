@@ -254,7 +254,7 @@ For GPU support install a CUDA build of PyTorch. This run used `torch 2.6.0+cu12
 
 ### Step 2: Download the 3 run artifacts and place them at these exact paths
 
-Google Drive: **[INSERT GOOGLE DRIVE LINK HERE]**
+Google Drive: **(https://drive.google.com/drive/folders/1x20AvJwPixzI1ICYGdnDPpVaosLfThN-?usp=drive_link)**
 
 | File | Size | Place at (relative to `CV_Proj/`) |
 | ----- | ----: | ----- |
