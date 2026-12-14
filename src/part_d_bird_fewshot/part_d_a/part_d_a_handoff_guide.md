@@ -37,7 +37,7 @@ Few-shot: 1,000 episodes, 15 queries per species, ±95% CI. Open-set: 2,000 bala
 
 ### Step 1: Download & place the checkpoints
 
-Google Drive: **[INSERT GOOGLE DRIVE LINK HERE]**
+Google Drive: **https://drive.google.com/drive/folders/1x20AvJwPixzI1ICYGdnDPpVaosLfThN-?usp=drive_link**
 
 | File | Size | SHA-256 | Place at (relative to `CV_Proj/`) |
 | ----- | ----- | ----- | ----- |
