@@ -10,7 +10,7 @@ End-to-end 3-stage Computer Vision pipeline for fine-grained recognition of **19
 
 Trained `.pth` checkpoints are hosted externally on Google Drive (not stored in Git):
 
-- **Google Drive Folder:** `[[Link](https://drive.google.com/drive/folders/1x20AvJwPixzI1ICYGdnDPpVaosLfThN-)]`
+- **Google Drive Folder:** [Link](https://drive.google.com/drive/folders/1x20AvJwPixzI1ICYGdnDPpVaosLfThN-)
 
 Download all 7 checkpoints and place them inside `checkpoints/`:
 1. `checkpoints/part_a_abdelrahman_yasser_efficientnet_b0_best.pth`
