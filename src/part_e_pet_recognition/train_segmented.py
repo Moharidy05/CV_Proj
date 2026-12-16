@@ -1,4 +1,3 @@
-#BADR
 from pathlib import Path
 
 import torch
@@ -151,7 +150,7 @@ for epoch in range(epochs):
             output_dir / "dog_cat_segmented_best.pth"
         )
 
-        print("Best model saved!")
+        print("Best model saved")
 
 print("\nTraining finished!")
 print("Best Validation Accuracy:", best_accuracy)

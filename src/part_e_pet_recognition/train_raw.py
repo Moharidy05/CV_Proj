@@ -96,15 +96,11 @@ for epoch in range(epochs):
 
         images = images.to(device)
         labels = labels.to(device)
-
         optimizer.zero_grad()
-
         outputs = model(images)
         loss = criterion(outputs, labels)
-
         loss.backward()
         optimizer.step()
-
         total_loss += loss.item()
 
     average_loss = total_loss / len(train_loader)
