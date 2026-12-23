@@ -9,6 +9,9 @@ from src.data.config import idx_to_parent, parent_classes, project_root
 from src.data.preprocessing import cls_transforms, load_rgb
 from src.part_a_classification.model import build_parent_classifier
 
+default_ckpt_path = project_root / "checkpoints" / "part_a_abdelrahman_yasser_efficientnet_b0_best.pth"
+_legacy_ckpt_path = project_root / "checkpoints" / "best_parent_classifier.pth"  # name written by train.py
+
 _cached_model = None
 _cached_device = None
 _val_tf = cls_transforms(train=False)
@@ -16,7 +19,8 @@ _val_tf = cls_transforms(train=False)
 
 def load_parent_classifier(checkpoint_path=None, device=None):
     if checkpoint_path is None:
-        checkpoint_path = project_root / "checkpoints" / "best_parent_classifier.pth"
+        use_legacy = not default_ckpt_path.is_file() and _legacy_ckpt_path.is_file()
+        checkpoint_path = _legacy_ckpt_path if use_legacy else default_ckpt_path
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)

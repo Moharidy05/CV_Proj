@@ -193,8 +193,10 @@ def run_pipeline(argv=None):
     if args.input_path:
         imgs = get_images(args.input_path)
     else:
-        clear_stale_outputs(out_dir)
         imgs = sample_val_images()
+        missing = [str(p) for p in imgs if not p.is_file()]
+        if missing:
+            raise FileNotFoundError(f"validation images not found: {', '.join(missing)}")
     print(f"running on {len(imgs)} image(s) | device: {device}")
 
     pa_model, device = load_parent_classifier(resolve_path(args.part_a_ckpt, default_ckpts["a"]), device=device)
@@ -226,6 +228,10 @@ def run_pipeline(argv=None):
             gal_dir / "part_d_b_gallery.pth", args.bird_support_dir,
             args.support_per_class, args.rebuild_galleries,
         )
+
+    if not args.input_path:
+        # clear only once images and models are ready, so a failed start keeps the old results
+        clear_stale_outputs(out_dir)
 
     rows = []
     t_start = time.perf_counter()

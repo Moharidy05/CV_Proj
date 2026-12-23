@@ -31,7 +31,7 @@ This project implements a 3-stage Computer Vision pipeline for fine-grained reco
 | Stage 2a — Part B: 4-Class Segmentation|         | Stage 2b — Part C: Bird Detection      |
 | ResNet34-UNet  (Yousef, 92.24% mIoU)   |         | Faster R-CNN MobileNetV3-FPN (Saif)    |
 | -> Save <stem>_segmentation_mask.png   |         | -> Save <stem>_detection.png           |
-| -> Extract black-BG RGB foreground     |         | -> Crop bird (+5% pad, 98.92% mAP@0.5)  |
+| -> Extract black-BG RGB foreground     |         | -> Crop bird (+5% pad, 99.88% mAP@0.5)  |
 +-------------------+--------------------+         +-------------------+--------------------+
                     |                                                  |
         +-----------+-----------+                                      |
@@ -104,7 +104,7 @@ All splits are generated once deterministically (`seed=42`, `val_ratio=0.2`) by 
 | :-: | :--- | :--- | :--- | :--- |
 | **a** | **Part A** (`EfficientNet-B0`) | Pretrained EfficientNet-B0 (`1280 -> 3`, 4.01M params) | Inverse-frequency class-weighted `CrossEntropyLoss(label_smoothing=0.05)`, AdamW (`1e-4` / `1e-3`), CosineAnnealingLR, 8 ep, AMP | Inverse-frequency weighting offsets the 66% / 24% / 10% parent class imbalance |
 | **b** | **Part B** (`ResNet34-UNet`) | Pretrained ResNet-34 encoder + 4-stage transposed-conv U-Net decoder (`256x256 -> 4 ch`) | `0.5 * CrossEntropyLoss + 0.5 * MultiClassDiceLoss`, AdamW (`1e-4` / `1e-3`), CosineAnnealingLR, 15 ep, AMP | Direct `256x256` segmentation with nearest-neighbor upscaling back to original `(H, W)` |
-| **c** | **Part C** (`Faster R-CNN`) | Pretrained MobileNetV3-Large FPN (`COCO_V1`, 2 classes, 18.93M params) | Multi-task RPN + ROI box/cls losses, SGD (`lr=0.01`, momentum `0.9`), 300-iter warmup + cosine, 6 ep (`da_safe`), AMP | Excludes all 39 Part D validation species from detector training; frozen crop threshold `0.0` |
+| **c** | **Part C** (`Faster R-CNN`) | Pretrained MobileNetV3-Large FPN (`COCO_V1`, 2 classes, 18.93M params) | Multi-task RPN + ROI box/cls losses, SGD (`lr=0.01`, momentum `0.9`), 300-iter warmup + cosine, 10 ep (`da_safe`), AMP | Excludes all 39 Part D validation species from detector training; frozen crop threshold `0.0` |
 | **d** | **Part D-a** (Cropped Few-Shot — Saif Hendy) | **From-scratch** ResNet-18 (`weights=None`, 11.18M params) -> 512-d L2 emb on Part C detected crops | S1 CosineClassifier (`s=16`, 100 ep, SGD `lr=0.1`) on 130 `train_base` sp. + S2 5-way 5-shot Proto (20 ep, SGD `lr=0.005`, best ep 16) | Zero pretrained weights (`da_fewshot_v1`); `no_match_thr=0.355` frozen on 26 `val_internal` sp. |
 | **e** | **Part D-b** (Segmented Few-Shot — Ahmed) | Pretrained ResNet-18 + BNNeck -> 512-d L2 emb (`mode="segmented"`) | S1 FP32-safe ArcFace (`s=24, m=0.25`, 12 ep) + S2 5-way 5-shot episodic Prototypical fine-tuning (5 ep), AdamW, AMP | Trained on pure black-background segmented birds; calibrated open-set `no_match_thr=0.370` |
 | **f** | **Part E Raw** (Pet Baseline) | Pretrained ResNet-18 (`512 -> 30`) | `CrossEntropyLoss`, Adam (`lr=1e-4`), 5 ep, `batch_size=16`, `seed=42` | Unsegmented original cat/dog baseline across 30 breeds |
@@ -114,7 +114,7 @@ All splits are generated once deterministically (`seed=42`, `val_ratio=0.2`) by 
 
 ## 4. Training & Testing Times + Saved Training Logs
 
-All execution times and metrics below are directly measured on **NVIDIA GeForce RTX 3050** (CUDA) and recorded in `outputs/` (`eval_timing.json`, `training_history.csv`, `train_log.txt`, and `eval_summary_*.json`).
+All execution times and metrics below are directly measured on **NVIDIA GeForce RTX 3050** (CUDA) and recorded in `outputs/` (`eval_timing.json`, `training_history.csv`, `train_log.txt`, `submitted_10ep_run/`, and `eval_summary_*.json`).
 
 ### 4.1 Master Training, Inference Time & Metrics Summary
 
@@ -122,7 +122,7 @@ All execution times and metrics below are directly measured on **NVIDIA GeForce 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Part A** (Parent Cls) | EfficientNet-B0 | `224x224` padded RGB | `13,811 / 3,453` (`80.0% / 20.0%`) | `1,909.20 s` (`31.82 min`, 8 ep) | `137.96 s` / `3,453` (`39.95 ms/img`; `3.05 ms` GPU fwd) | `99.94%` acc, `99.88%` F1 (`loss 0.2829`) | `99.83%` acc, `99.61%` F1 (`3,447 / 3,453`) |
 | **Part B** (4-Cls Seg) | ResNet34-UNet | `256x256` RGB + 4-cls mask | `13,811 / 3,453` (`80.0% / 20.0%`) | `7,273.66 s` (`121.23 min`, 15 ep) | `138.85 s` / `3,453` (`40.21 ms/img`; `6.33 ms` GPU fwd) | `98.34%` pix acc, `94.37%` mIoU (`loss 0.0640`) | `97.80%` pix acc, `92.24%` mIoU, `95.94%` mDice |
-| **Part C** (Bird Det) | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `7,308` tr / `597` sel / `620` test | `39.3 min` (`2,113.6 s` tr + `219.5 s` va, 6 ep) | `17.6 s` / `620` test (`17.94 ms/img`); `32.5 s` sel (`16.30 ms/img`) | `loss 0.4475` (`cls 0.118, box 0.325`) | Test: `98.92%` mAP@0.5, `83.58%` mAP@0.5:0.95, `90.63%` IoU |
+| **Part C** (Bird Det) | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `7,308` tr / `597` sel / `620` test | `70.2 min` (`~4,212 s`, 10 ep submitted; 6-ep ref `39.3 m`) | `10.7 s` / `620` test (`11.85 ms/img`) | `train_sample` (600): `99.00%` mAP@0.5, `91.75%` mAP@0.5:0.95 | Test: `99.88%` mAP@0.5, `84.93%` mAP@0.5:0.95, `91.11%` IoU |
 | **Part D-a** (Bird Few-Shot) | ResNet-18 (from scratch) | Part C detected crop (`224x224`) | `7,613` base (`130` sp.) / `1,525` int (`26`) / `2,293` off (`39`) | `158.2 min` (`111.03m` S1 + `45.86m` S2) | `7.5 s` / `2,293` crops (`3.26 ms/img`; `2.96 ms` med fwd) | S1 best: `98.19%` acc; S2 best ep 16: `99.94%` ep acc (`loss 0.0029`) | Official (39 sp.): `78.48%` 1-shot, `90.58%` 5-shot, `62.42%` OS-F1 |
 | **Part D-b** (Bird Few-Shot) | ResNet-18 + BNNeck | Segmented black-BG (`224x224`) | `9,138 / 2,293` (`79.9% / 20.1%`; `156 / 39` sp.) | `2,095.72 s` (`34.93 min`, 12+5 ep) | `19.01 s` / `2,293` imgs (`8.29 ms/img`) | S1 ep 12: `92.27%` acc; S2 ep 5: `98.13%` acc (`loss 0.0632`) | Unseen (39 sp.): `84.26%` 1-shot, `93.43%` 5-shot, `69.53%` OS-F1 |
 | **Part E (Raw)** (Pet Cls) | ResNet-18 | Original RGB (`224x224`) | `4,669 / 1,164` (`80.0% / 20.0%`, 30 breeds) | `489.67 s` (`8.16 min`, 5 ep) | `11.16 s` / `1,164` (`9.58 ms/img`; `2.58 ms` GPU fwd) | `96.08%` acc (`loss 0.1502`; best ep 4: `95.59%`) | `88.57%` acc (`1,031 / 1,164`; cat `87.83%`, dog `88.89%`) |
@@ -141,10 +141,9 @@ ep 01: train_loss=0.2327 val_loss=0.1562 train_miou=0.7559 val_miou=0.8398 val_a
 ep 15: train_loss=0.0640 val_loss=0.0820 train_miou=0.9437 val_miou=0.9224 val_mdice=0.9594 val_acc=0.9780 (383.96s) | sum=7273.66s
 eval (n=3453, bs=16): 138.85s total (40.21 ms/img) | 21.85s GPU forward (6.33 ms/img) | mIoU=92.24%
 
-[Part C — outputs/part_c_saif_hendy/train_log.txt]
-Epoch 01/6 | train 406s val 49s | loss 0.9438 | mAP50 0.9768 mAP50-95 0.6870 | top1 IoU 0.8301 | 22.8 ms/img
-Epoch 06/6 | train 339s val 33s | loss 0.4475 | mAP50 0.9895 mAP50-95 0.8564 | top1 IoU 0.9168 | 16.3 ms/img
-=== 20261216-031112_local-da-safe finished in 39.3 min | test (n=620): 17.6s (17.94 ms/img) ===
+[Part C — outputs/part_c_saif_hendy/submitted_10ep_run/train_log.txt]
+Submitted 10-ep da_safe run (20261210-033950_da-safe-e10): 70.2 min | test (n=620): 10.7s (11.85 ms/img)
+Official test: mAP50=0.9988, mAP75=0.9485, mAP50-95=0.8493, top1 IoU=0.9111 | train_sample(600): mAP50=0.9900
 
 [Part D-a — outputs/part_d_a_saif_hendy/{train_log.txt, trainingTerminalLog.png}]
 S1 epoch 001/100 | loss 5.0679 acc 0.0205 | val_internal 5w1s 0.3284 5w5s 0.4021 | 56s+5s | best
@@ -171,6 +170,7 @@ seg ep 5/5: train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s |
 
 - **Split Percentage:** **80.00%** Train (`13,811` images) / **20.00%** Validation (`3,453` images), `seed=42`.
 - **Best Checkpoint:** Epoch 8 / 8 (`checkpoints/part_a_abdelrahman_yasser_efficientnet_b0_best.pth`).
+- **Training vs. Validation (Ep 8):** Train accuracy **99.94%** (`loss 0.2829`), Validation accuracy **99.83%** (`loss 0.2834`, Macro F1 **99.61%**).
 - **Validation Timing (`eval_timing.json`):** `137.96 s` total (`39.95 ms/img`), `10.54 s` GPU forward (`3.05 ms/img`) on `3,453` images.
 
 | Class | Validation Samples | Correct | Per-Class Accuracy (Recall) |
@@ -183,6 +183,8 @@ seg ep 5/5: train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s |
 ![Part A Parent Classification Validation Predictions](figures/part_a_classification_samples.png)
 
 ![Part A Validation Confusion Matrix](figures/part_a_confusion_matrix.png)
+
+![Part A Training & Validation Curves](figures/part_a_training_curves.png)
 
 ---
 
@@ -206,18 +208,20 @@ seg ep 5/5: train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s |
 ## 7. Part C — Bird Object Detection Results
 
 - **Protocol:** `da_safe` leakage-free split (`7,308` train / `597` selection / `613` calibration / `620` official test; `0` overlap with Part D's 39 unseen species).
-- **Checkpoint:** `checkpoints/part_c_saif_hendy_fasterrcnn_mobilenetv3_best.pth` (Epoch 6 / 6, frozen `crop_score_thr = 0.0`, `0%` no-detection rate).
-- **Test Timing (`test_metrics.json`):** `17.6 s` total on `620` official test images (`17.94 ms/img`).
+- **Checkpoint:** `checkpoints/part_c_saif_hendy_fasterrcnn_mobilenetv3_best.pth` (submitted run `20261210-033950_da-safe-e10`, Epoch 10 / 10, frozen `crop_score_thr = 0.0`, `0%` no-detection rate).
+- **Artifacts:** `outputs/part_c_saif_hendy/submitted_10ep_run/` (submitted 10-ep run logs/metrics/curves) and `outputs/part_c_saif_hendy/` (6-ep local reference run).
 
 | Evaluation Subset | Images | mAP@0.5 | mAP@0.75 | mAP@0.5:0.95 | Precision | Recall | F1 | Top-Box Mean IoU | Top-Box IoU ≥ 0.5 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Official `test` (Ep 6)** | 620 | **98.92%** | **94.30%** | **83.58%** | **98.56%** | **99.19%** | **98.87%** | **90.63%** | **99.03%** |
-| `calibration` (Ep 6) | 613 | 99.01% | 95.07% | 84.45% | 98.86% | 99.18% | 99.02% | 91.16% | 99.02% |
-| `selection` (Ep 6 best) | 597 | 98.95% | 95.02% | 85.64% | 98.83% | 99.33% | 99.08% | 91.68% | 99.16% |
+| **Official `test` (submitted, 10 ep)** | 620 | **99.88%** | **94.85%** | **84.93%** | **99.20%** | **99.68%** | **99.44%** | **91.11%** | **99.35%** |
+| `calibration` (10 ep) | 613 | 99.01% | 95.44% | 84.83% | 99.35% | 99.67% | 99.51% | 91.40% | 99.51% |
+| `selection` (Ep 10 best) | 597 | 98.98% | 94.30% | 85.51% | 99.00% | 99.50% | 99.25% | 91.68% | 99.33% |
+| `train_sample` (600 train imgs, 10 ep) | 600 | 99.00% | 98.99% | 91.75% | 99.83% | 99.83% | 99.83% | 94.54% | 99.83% |
+| *Separate 6-ep run (`test`, ref only)* | *620* | *98.92%* | *94.30%* | *83.58%* | *98.56%* | *99.19%* | *98.87%* | *90.63%* | *99.03%* |
 
-![Part C Bird Detection Official Test Predictions](figures/part_c_detection_samples.png)
+![Part C Bird Detection Official Test Predictions (10-Epoch Submitted Model)](figures/part_c_detection_samples_10ep.png)
 
-![Part C Detection Training Curves](figures/part_c_training_curves.png)
+![Part C Detection Training Curves (10-Epoch Submitted Model)](figures/part_c_training_curves_10ep.png)
 
 ---
 
@@ -318,4 +322,4 @@ python test/test.py
 | **2** | Saved notebook output cells or IDE training screenshots | **Partial** | Saved per-epoch CSV/TXT logs & curves for **all parts (A–E)** + terminal screenshot for Part D-a (`outputs/part_d_a_saif_hendy/trainingTerminalLog.png`) + full Part E `train_log.txt`. **Owner reminder:** Abdelrahman (A), Yousef (B), Saif (C), and Ahmed (D-b) can drop original saved IDE screenshots into their `outputs/` folders if available; otherwise present the recorded logs, histories, and curves to the TA. |
 | **3** | Integrated test pipeline (`.txt` + detection + segmentation outputs) | **Complete** | `scripts/integrated_test_pipeline.py`, `main.py predict`, `run_pipeline.bat`, verified in `outputs/integrated_pipeline/` |
 | **4** | Individual unseen-bird few-shot test (`Anchor` vs. `N` + `"no match"`) | **Complete** | `scripts/individual_bird_test.py`, `main.py fewshot`, verified in `outputs/individual_test/` |
-| **5** | Complete report (data prep, models, times, metrics, visual outputs) | **Complete** | `reports/FINAL_PROJECT_REPORT.md`, `reports/FINAL_PROJECT_REPORT.pdf` (12 figures), and `MISSING_REQUIREMENTS.md` |
+| **5** | Complete report (data prep, models, times, metrics, visual outputs) | **Complete** | `reports/FINAL_PROJECT_REPORT.md` & `reports/FINAL_PROJECT_REPORT.pdf` (13 figures) |

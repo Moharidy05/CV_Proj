@@ -1,0 +1,99 @@
+{
+  "map50": 0.9899834983498351,
+  "map75": 0.9899485238626249,
+  "map50_95": 0.9175321605772272,
+  "top1_mean_iou": 0.9453818115592003,
+  "top1_acc_iou50": 0.9983333333333333,
+  "no_detection_rate": 0.0,
+  "precision_iou50_s50": 0.9983333333333333,
+  "recall_iou50_s50": 0.9983333333333333,
+  "f1_iou50_s50": 0.9983333333333333,
+  "max_recall_iou50": 0.9983333333333333,
+  "ms_per_image": 19.384135000194266,
+  "split": "train_sample",
+  "protocol": "da_safe",
+  "manifest": {
+    "csv": "splits/part_c_detection_train.csv",
+    "sha256": "dfbce36905dc1f8b255eb71e28acb73a039ecf817a181720437644372fcbc927",
+    "images": 7308,
+    "exclude_csv": "splits/part_d_bird_fewshot_val.csv",
+    "exclude_sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea"
+  },
+  "num_images": 600,
+  "partial": false,
+  "checkpoint": "outputs\\part_c\\runs\\20261210-033950_da-safe-e10\\checkpoints\\best.pth",
+  "checkpoint_protocol": "da_safe",
+  "run_id": "20261210-033950_da-safe-e10",
+  "device": "cuda",
+  "total_eval_time_s": 20.1,
+  "sample_seed": 42,
+  "top1_score": {
+    "min": 0.9886,
+    "p01": 0.9988,
+    "p05": 0.9996,
+    "median": 0.9999,
+    "n_below_0.5": 0,
+    "n_below_0.85": 0,
+    "n_below_0.9": 0,
+    "lowest": [
+      {
+        "image_path": "Birds\\images\\Bank_Swallow\\Bank_Swallow_0008_129590.jpg",
+        "score": 0.9886,
+        "iou": 0.9219
+      },
+      {
+        "image_path": "Birds\\images\\Rose_breasted_Grosbeak\\Rose_Breasted_Grosbeak_0122_39284.jpg",
+        "score": 0.9971,
+        "iou": 0.9628
+      },
+      {
+        "image_path": "Birds\\images\\House_Wren\\House_Wren_0055_187397.jpg",
+        "score": 0.9973,
+        "iou": 0.9197
+      },
+      {
+        "image_path": "Birds\\images\\Northern_Flicker\\Northern_Flicker_0004_28854.jpg",
+        "score": 0.998,
+        "iou": 0.9022
+      },
+      {
+        "image_path": "Birds\\images\\Nashville_Warbler\\Nashville_Warbler_0109_167428.jpg",
+        "score": 0.9982,
+        "iou": 0.9567
+      },
+      {
+        "image_path": "Birds\\images\\Cliff_Swallow\\Cliff_Swallow_0058_133060.jpg",
+        "score": 0.9985,
+        "iou": 0.9182
+      },
+      {
+        "image_path": "Birds\\images\\American_Three_toed_Woodpecker\\American_Three_Toed_Woodpecker_0020_179828.jpg",
+        "score": 0.9988,
+        "iou": 0.9523
+      },
+      {
+        "image_path": "Birds\\images\\Black_footed_Albatross\\Black_Footed_Albatross_0007_796138.jpg",
+        "score": 0.9988,
+        "iou": 0.9081
+      },
+      {
+        "image_path": "Birds\\images\\Parakeet_Auklet\\Parakeet_Auklet_0072_795929.jpg",
+        "score": 0.9988,
+        "iou": 0.8964
+      },
+      {
+        "image_path": "Birds\\images\\Bohemian_Waxwing\\Bohemian_Waxwing_0038_796632.jpg",
+        "score": 0.9989,
+        "iou": 0.9345
+      }
+    ]
+  },
+  "crop_score_thr": 0.0,
+  "crop_at_frozen_thr": {
+    "score_thr": 0.0,
+    "kept_frac": 1.0,
+    "kept_acc_iou50": 0.9983333333333333,
+    "used_mean_iou": 0.9453818115592003,
+    "used_acc_iou50": 0.9983333333333333
+  }
+}

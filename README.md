@@ -31,7 +31,7 @@ Fixed splits (`seed=42`, `val_ratio=0.2` in `splits/split_summary.json`): `13,81
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Part A** | EfficientNet-B0 | `224x224` padded RGB | `1,909.20 s` (`31.82 m`, 8 ep) | `137.96 s` / `3,453` (`39.95 ms/img`; `3.05 ms` fwd) | `99.94%` acc (`loss 0.2829`) | `99.83%` acc (`99.61%` macro F1) |
 | **Part B** | ResNet34-UNet | `256x256` RGB + 4-cls mask | `7,273.66 s` (`121.23 m`, 15 ep) | `138.85 s` / `3,453` (`40.21 ms/img`; `6.33 ms` fwd) | `98.34%` pix acc, `94.37%` mIoU | `97.80%` pix acc, `92.24%` mIoU |
-| **Part C** | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `39.3 m` (`2,113.6 s` tr + `219.5 s` va, 6 ep) | `17.6 s` / `620` (`17.94 ms/img`) | `loss 0.4475` | `98.92%` mAP@0.5, `83.58%` mAP@0.5:0.95 |
+| **Part C** | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `70.2 m` (`~4,212 s`, 10 ep, submitted) | `10.7 s` / `620` (`11.85 ms/img`) | `train_sample`: `99.00%` mAP@0.5 (`91.75%` mAP@0.5:0.95) | `99.88%` mAP@0.5, `84.93%` mAP@0.5:0.95 |
 | **Part D-a** | ResNet-18 (from scratch) | Part C detected crop (`224x224`) | `158.2 m` (`111.0m` S1 + `45.9m` S2) | `7.5 s` / `2,293` (`3.26 ms/img`) | `99.94%` S2 ep acc | `78.48%` 1-shot, `90.58%` 5-shot (`thr=0.355`) |
 | **Part D-b** | ResNet-18 + BNNeck | Segmented black-BG (`224x224`) | `2,095.72 s` (`34.93 m`, 12+5 ep) | `19.01 s` / `2,293` (`8.29 ms/img`) | `98.13%` S2 acc | `84.26%` 1-shot, `93.43%` 5-shot (`thr=0.370`) |
 | **Part E (Raw)** | ResNet-18 | Original RGB (`224x224`) | `489.67 s` (`8.16 m`, 5 ep) | `11.16 s` / `1,164` (`9.58 ms/img`; `2.58 ms` fwd) | `96.08%` acc (`loss 0.1502`) | `88.57%` acc (`1,031 / 1,164`) |
@@ -80,7 +80,6 @@ python test/test.py
 
 ## Documentation & Reports (`reports/`)
 - **Final TA Submission Report:** `reports/FINAL_PROJECT_REPORT.md` & `reports/FINAL_PROJECT_REPORT.pdf`
-- **Compliance & Remaining Items Tracker:** `MISSING_REQUIREMENTS.md`
 - **Per-Model Sheets:** `reports/models/` (`.pdf`)
 - **Per-Stage Guides:** `reports/pipeline/` (`.pdf`)
 - **Evaluation Figures:** `reports/figures/` (`.png`)
