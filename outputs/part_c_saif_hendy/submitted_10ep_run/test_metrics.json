@@ -1,0 +1,35 @@
+{
+  "map50": 0.9988413662351684,
+  "map75": 0.9484617562912804,
+  "map50_95": 0.8493275237882113,
+  "top1_mean_iou": 0.9111206292865738,
+  "top1_acc_iou50": 0.9935483870967742,
+  "no_detection_rate": 0.0,
+  "precision_iou50_s50": 0.9919743178170144,
+  "recall_iou50_s50": 0.9967741935483871,
+  "f1_iou50_s50": 0.9943684633950121,
+  "max_recall_iou50": 1.0,
+  "ms_per_image": 11.84994080704787,
+  "split": "test",
+  "protocol": "da_safe",
+  "manifest": {
+    "csv": "splits/part_d_a_safe_detector/final_detector_test.csv",
+    "sha256": "7a76a5d978087b2ab7ee41de1191ba278a260c08d95488885d5a2bd353b01177",
+    "images": 620
+  },
+  "num_images": 620,
+  "partial": false,
+  "checkpoint": "outputs\\part_c\\runs\\20261210-033950_da-safe-e10\\checkpoints\\best.pth",
+  "checkpoint_protocol": "da_safe",
+  "run_id": "20261210-033950_da-safe-e10",
+  "device": "cuda",
+  "total_eval_time_s": 10.7,
+  "crop_score_thr": 0.0,
+  "crop_at_frozen_thr": {
+    "score_thr": 0.0,
+    "kept_frac": 1.0,
+    "kept_acc_iou50": 0.9935483870967742,
+    "used_mean_iou": 0.9111206292865738,
+    "used_acc_iou50": 0.9935483870967742
+  }
+}

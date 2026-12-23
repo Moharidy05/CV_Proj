@@ -130,6 +130,7 @@ All local training and evaluation timings below were measured on an **NVIDIA GeF
 
 - **Split Percentage:** **80.00%** Train (`13,811` images) / **20.00%** Validation (`3,453` images).
 - **Best Checkpoint:** Epoch 8 / 8 (`checkpoints/part_a_abdelrahman_yasser_efficientnet_b0_best.pth`).
+- **Training / Validation Accuracy (Ep 8):** **99.94%** / **99.83%** (`outputs/part_a_abdelrahman_yasser/training_history.csv`).
 - **Validation Predictions CSV:** `outputs/part_a_abdelrahman_yasser/part_a_val_predictions.csv`.
 
 | Class | Validation Samples | Correct | Per-Class Accuracy (Recall) |
@@ -142,6 +143,8 @@ All local training and evaluation timings below were measured on an **NVIDIA GeF
 ![Part A Parent Classification Validation Predictions](figures/part_a_classification_samples.png)
 
 ![Part A Validation Confusion Matrix](figures/part_a_confusion_matrix.png)
+
+![Part A Training Curves](figures/part_a_training_curves.png)
 
 ---
 
@@ -172,9 +175,10 @@ All local training and evaluation timings below were measured on an **NVIDIA GeF
 | **Official `test` (submitted model, 10 ep)** | 620 | **99.88%** | **94.85%** | **84.93%** | **99.20%** | **99.68%** | **99.44%** | **91.11%** | **99.35%** |
 | `calibration` (10 ep) | 613 | 99.01% | 95.44% | 84.83% | 99.35% | 99.67% | 99.51% | 91.40% | 99.51% |
 | `selection` (Ep 10 best) | 597 | 98.98% | 94.30% | 85.51% | 99.00% | 99.50% | 99.25% | 91.68% | 99.33% |
+| `train_sample` (600 training images, 10 ep) | 600 | 99.00% | 98.99% | 91.75% | 99.83% | 99.83% | 99.83% | 94.54% | 99.83% |
 | *Separate 6-ep run (`test`, reference only, not submitted)* | *620* | *98.92%* | *94.30%* | *83.58%* | *98.56%* | *99.19%* | *98.87%* | *90.63%* | *99.03%* |
 
-*The logs in `outputs/part_c_saif_hendy/` belong to the separate 6-epoch reference run.*
+*Training log, history and curves of the submitted run: `outputs/part_c_saif_hendy/submitted_10ep_run/`. The other files in `outputs/part_c_saif_hendy/` belong to the separate 6-epoch reference run.*
 
 ![Part C Bird Detection Official Test Predictions](figures/part_c_detection_samples_10ep.png)
 
@@ -223,6 +227,35 @@ Evaluated on unseen validation species from `splits/part_d_bird_fewshot_val.csv`
 ![Part E Cat & Dog Recognition: Raw vs. Segmented Visual Comparison](figures/part_e_pet_comparison.png)
 
 ![Part E Validation Accuracy Bar Chart: Raw vs. Segmented](figures/part_e_accuracy_chart.png)
+
+### 8.4 Training vs. Validation Accuracy of the Recognition Models
+
+| Model | Training Accuracy | Validation Accuracy | Training Record |
+| :--- | :--- | :--- | :--- |
+| **Part D-a** Stage 1 (Ep 65) | 98.19% (130-way classification) | 77.80% / 90.40% (5-way 1-shot / 5-shot, `val_internal`) | `outputs/part_d_a_saif_hendy/history_stage1.csv`, `train_log.txt` |
+| **Part D-a** Stage 2 (Ep 16, submitted) | 99.94% (5-way 5-shot episodes) | **78.48% / 90.58%** (5-way 1-shot / 5-shot, `val_official`) | `outputs/part_d_a_saif_hendy/history_stage2.csv`, `trainingTerminalLog.png` |
+| **Part D-b** Stage 1 (Ep 12) | 92.27% (ArcFace classification) | 81.90% / 93.15% (5-way 1-shot / 5-shot) | `outputs/part_d_b_ahmed/training_history.csv` |
+| **Part D-b** Stage 2 (Ep 5, submitted) | 98.13% (5-way 5-shot episodes) | **84.26% / 93.43%** (5-way 1-shot / 5-shot) | `outputs/part_d_b_ahmed/training_history.csv` |
+| **Part E Raw** (submitted) | 98.76% (`4,611 / 4,669`)* | **89.43%** (`1,041 / 1,164`) | Not logged during training |
+| **Part E Segmented** (submitted) | 97.97% (`4,574 / 4,669`)* | **88.92%** (`1,035 / 1,164`) | Not logged during training |
+
+*\* Measured after training by running the submitted checkpoint on the training split without augmentation.*
+
+### 8.5 Segmented Models on Part B's Predicted Masks
+
+The segmented models were trained, and scored in 8.1 and 8.3, with ground-truth masks. The test pipeline has no ground truth and feeds them Part B's **predicted** masks, so the same submitted checkpoints were also scored that way, with no retraining and the frozen `0.370` threshold:
+
+| Model | Metric | Ground-Truth Masks | Part B Predicted Masks |
+| :--- | :--- | ---: | ---: |
+| **Part D-b** (`2,293` images, 39 unseen species) | 5-Way 1-Shot | 84.25% | **83.46% ± 0.78%** |
+| | 5-Way 5-Shot | 93.42% | **93.12% ± 0.38%** |
+| | Open-Set Accuracy | 73.50% | **72.10%** |
+| | Open-Set F1 | 69.53% | **68.12%** |
+| **Part E Segmented** (`1,164` images) | Overall Accuracy | 88.92% | **87.80%** (`1,022 / 1,164`) |
+| | Cat Accuracy | 90.14% | **89.28%** (`308 / 345`) |
+| | Dog Accuracy | 88.40% | **87.18%** (`714 / 819`) |
+
+Predicted masks cost 0.3–1.2 percentage points in recognition accuracy and 1.4 points in open-set accuracy and F1. Part B was trained on the shared master split, so it had already seen `1,834` of the `2,293` Part D-b photos (not their species labels); none of the Part E validation photos were in its training set.
 
 ---
 
