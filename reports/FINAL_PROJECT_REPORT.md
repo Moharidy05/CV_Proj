@@ -31,7 +31,7 @@ This project implements a complete, three-stage Computer Vision pipeline for fin
 | Stage 2a — Part B: 4-Class Segmentation|         | Stage 2b — Part C: Bird Detection      |
 | ResNet34-UNet  (Yousef, 92.24% mIoU)   |         | Faster R-CNN MobileNetV3-FPN (Saif)    |
 | -> Save <stem>_segmentation_mask.png   |         | -> Save <stem>_detection.png           |
-| -> Extract black-BG RGB foreground     |         | -> Crop bird (+5% pad, 98.92% mAP@0.5)  |
+| -> Extract black-BG RGB foreground     |         | -> Crop bird (+5% pad, 99.88% mAP@0.5)  |
 +-------------------+--------------------+         +-------------------+--------------------+
                     |                                                  |
         +-----------+-----------+                                      |
@@ -101,7 +101,7 @@ All splits are generated once deterministically (`seed=42`, `val_ratio=0.2`) by 
 | # | Model | Architecture | Loss & Optimization | Key Design Choice |
 | :-: | :--- | :--- | :--- | :--- |
 | **a** | **Part A** (`EfficientNet-B0`) | Pretrained EfficientNet-B0 (`1280 -> 3`, 4.01M params) | Inverse-frequency class-weighted `CrossEntropyLoss(label_smoothing=0.05)`, AdamW (`1e-4` / `1e-3`), CosineAnnealingLR, 8 ep, AMP | Inverse-frequency weighting offsets 66% / 24% / 10% parent class imbalance |
-| **b** | **Part C** (`Faster R-CNN`) | Pretrained MobileNetV3-Large FPN (`COCO_V1`, 2 classes, 18.93M params) | Multi-task RPN + ROI box/cls losses, SGD (`lr=0.01`, momentum `0.9`), 300-iter warmup + cosine, 6 ep (`da_safe`), AMP | Strictly excludes all 39 Part D validation species from detector training; frozen crop threshold `0.0` |
+| **b** | **Part C** (`Faster R-CNN`) | Pretrained MobileNetV3-Large FPN (`COCO_V1`, 2 classes, 18.93M params) | Multi-task RPN + ROI box/cls losses, SGD (`lr=0.01`, momentum `0.9`), 300-iter warmup + cosine, 10 ep (`da_safe`), AMP | Strictly excludes all 39 Part D validation species from detector training; frozen crop threshold `0.0` |
 | **c** | **Part B** (`ResNet34-UNet`) | Pretrained ResNet-34 encoder + 4-stage transposed-conv U-Net decoder (`256x256 -> 4 ch`) | `0.5 * CrossEntropyLoss + 0.5 * MultiClassDiceLoss`, AdamW (`1e-4` / `1e-3`), CosineAnnealingLR, 15 ep, AMP | Direct `256x256` resize + nearest-neighbor upscaling back to original `(H, W)` |
 | **d** | **Part D-a** (Cropped Few-Shot — Saif Hendy) | **From-scratch** ResNet-18 (`weights=None`, 11.18M params) -> 512-d L2 emb on Part C detected crops | Stage 1 CosineClassifier (`s=16`, 100 ep, SGD `lr=0.1`) on 130 `train_base` sp. + Stage 2 5-way 5-shot Proto (20 ep, SGD `lr=0.005`, best ep 16) | Strictly 0 pretrained weights (`da_fewshot_v1`); threshold frozen at `0.355` on 26 `val_internal` species before one-time `val_official` eval |
 | **e** | **Part D-b** (Segmented Few-Shot — Ahmed) | Pretrained ResNet-18 + BNNeck -> 512-d L2 emb (`mode="segmented"`) | Stage 1 FP32-safe ArcFace (`s=24, m=0.25`, 12 ep) + Stage 2 5-way 5-shot episodic Prototypical fine-tuning (5 ep), AdamW, AMP | Trained on pure black-background segmented birds; calibrated open-set threshold (`thr=0.370`) |
@@ -118,7 +118,7 @@ All local training and evaluation timings below were measured on an **NVIDIA GeF
 | :--- | :--- | ---: | :--- | :--- |
 | **Part A** (`EfficientNet-B0`) | **1,909.20 s** (`31.82 min`, 8 ep; Colab T4 ref: `978.89 s`) | 3,453 val images | **57.14 s** | **16.55 ms/image** (T4 ref: `8.33 ms`) |
 | **Part B** (`ResNet34-UNet`) | **7,276.2 s** (`121.27 min`, 15 ep) | 3,453 val images | `~53 s/epoch` | **83.01 ms/image** (RTX 4050 ref: `71.46 ms`) |
-| **Part C** (`Faster R-CNN MobileNetV3`) | **2,358.0 s** (`39.3 min`, 6 ep; 10-ep ref: `70.2 min`) | 620 official test images | **17.6 s** | **17.94 ms/image** batched |
+| **Part C** (`Faster R-CNN MobileNetV3`) | **~4,212 s** (`70.2 min`, 10 ep, RTX 3050 4 GB) | 620 official test images | **10.7 s** | **11.85 ms/image** batched |
 | **Part D-a** (`ResNet-18` From-Scratch, Cropped — Saif Hendy) | **9,492 s** (`158.2 min`: `111.0m` S1 + `45.9m` S2, RTX 3050 4 GB) | 2,293 `val_official` crops | **7.50 s** | **3.26 ms/image** batched (**2.96–6.56 ms** encoder; `64.6 ms` end-to-end w/ Part C) |
 | **Part D-b** (`ResNet-18`, Segmented — Ahmed) | **2,095.72 s** (`34.93 min`, 12+5 ep, RTX 3050 6 GB) | 2,293 unseen val images | **19.01 s** | **8.29 ms/image** |
 | **Part E Raw** (`ResNet-18`, 30 breeds) | `[Not logged in teammate script — 5 ep]` | 1,164 val images | **50.30 s** | **43.21 ms/image** |
@@ -165,18 +165,20 @@ All local training and evaluation timings below were measured on an **NVIDIA GeF
 ## 7. Part C — Bird Object Detection Results
 
 - **Protocol:** `da_safe` leakage-free split (`7,308` train / `597` selection / `613` calibration / `620` official test).
-- **Checkpoint:** `checkpoints/part_c_saif_hendy_fasterrcnn_mobilenetv3_best.pth` (Epoch 6 / 6, frozen `crop_score_thr = 0.0`, `0%` no-detection rate).
+- **Checkpoint:** `checkpoints/part_c_saif_hendy_fasterrcnn_mobilenetv3_best.pth` (run `20261210-033950_da-safe-e10`, Epoch 10 / 10, frozen `crop_score_thr = 0.0`, `0%` no-detection rate).
 
 | Evaluation Subset | Images | mAP@0.5 | mAP@0.75 | mAP@0.5:0.95 | Precision | Recall | F1 | Top-Box Mean IoU | Top-Box IoU ≥ 0.5 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **Official `test` (Local 6-Ep)** | 620 | **98.92%** | **94.30%** | **83.58%** | **98.56%** | **99.19%** | **98.87%** | **90.63%** | **99.03%** |
-| `calibration` (Local 6-Ep) | 613 | 99.01% | 95.07% | 84.45% | 98.86% | 99.18% | 99.02% | 91.16% | 99.02% |
-| `selection` (Ep 6 best) | 597 | 98.95% | — | 85.64% | 98.83% | 99.33% | — | 91.68% | 99.16% |
-| *Teammate 10-Ep Ref (`test`)* | *620* | *99.88%* | *94.85%* | *84.93%* | *99.20%* | *99.68%* | *99.44%* | *91.11%* | *99.35%* |
+| **Official `test` (submitted model, 10 ep)** | 620 | **99.88%** | **94.85%** | **84.93%** | **99.20%** | **99.68%** | **99.44%** | **91.11%** | **99.35%** |
+| `calibration` (10 ep) | 613 | 99.01% | 95.44% | 84.83% | 99.35% | 99.67% | 99.51% | 91.40% | 99.51% |
+| `selection` (Ep 10 best) | 597 | 98.98% | 94.30% | 85.51% | 99.00% | 99.50% | 99.25% | 91.68% | 99.33% |
+| *Separate 6-ep run (`test`, reference only, not submitted)* | *620* | *98.92%* | *94.30%* | *83.58%* | *98.56%* | *99.19%* | *98.87%* | *90.63%* | *99.03%* |
 
-![Part C Bird Detection Official Test Predictions](figures/part_c_detection_samples.png)
+*The logs in `outputs/part_c_saif_hendy/` belong to the separate 6-epoch reference run.*
 
-![Part C Detection Training Curves](figures/part_c_training_curves.png)
+![Part C Bird Detection Official Test Predictions](figures/part_c_detection_samples_10ep.png)
+
+![Part C Detection Training Curves](figures/part_c_training_curves_10ep.png)
 
 ---
 
