@@ -1,0 +1,4 @@
+image_name,animal_type,animal_confidence,breed_or_species,breed_or_species_confidence
+Black_Throated_Sparrow_0015_107079.jpg,bird,0.8696,Black_throated_Sparrow,0.8532
+english_cocker_spaniel_13.jpg,dog,0.9496,english_cocker_spaniel,0.9952
+Ragdoll_12.jpg,cat,0.9936,Ragdoll,0.9881

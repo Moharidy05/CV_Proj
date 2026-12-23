@@ -1,0 +1,10 @@
+part e (segmented, mask_source=predicted) | device: cuda (NVIDIA GeForce RTX 3050)
+caching part b predicted masks for 5833/5833 images -> D:\Computer Vision Project\outputs\part_e_badr_sabry\pred_masks
+cached 5833 predicted masks in 91.07s (15.61 ms/img)
+classes: 30 | train: 4669 | val: 1164
+ep 1/5 | train loss 1.1811 acc 70.74% | val loss 0.5445 acc 83.25% | 147.0s
+ep 2/5 | train loss 0.4649 acc 86.98% | val loss 0.4460 acc 86.08% | 97.8s
+ep 3/5 | train loss 0.3020 acc 91.50% | val loss 0.3992 acc 86.77% | 98.2s
+ep 4/5 | train loss 0.2196 acc 93.96% | val loss 0.3701 acc 89.43% | 97.9s
+ep 5/5 | train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s
+done segmented (predicted) | train: 541.72s (9.03m) | best ep 4 val acc: 89.43% (cat 89.57%, dog 89.38%) | eval: 17.39s (14.94 ms/img)

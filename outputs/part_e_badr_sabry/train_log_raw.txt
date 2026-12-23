@@ -1,0 +1,8 @@
+﻿part e (raw) | device: cuda (NVIDIA GeForce RTX 3050)
+classes: 30 | train: 4669 | val: 1164
+ep 1/5 | train loss 1.1800 acc 71.58% | val loss 0.4809 acc 86.17% | 184.9s
+ep 2/5 | train loss 0.3914 acc 90.23% | val loss 0.3947 acc 88.06% | 75.9s
+ep 3/5 | train loss 0.2719 acc 92.91% | val loss 0.3691 acc 88.32% | 75.4s
+ep 4/5 | train loss 0.1773 acc 95.59% | val loss 0.3784 acc 88.57% | 77.4s
+ep 5/5 | train loss 0.1502 acc 96.08% | val loss 0.4344 acc 86.77% | 75.7s
+done raw | train: 489.67s (8.16m) | best ep 4 val acc: 88.57% (cat 87.83%, dog 88.89%) | eval: 11.16s (9.58 ms/img)

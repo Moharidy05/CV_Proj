@@ -1,0 +1,17 @@
+{
+  "task": "part_b_segmentation",
+  "model": "resnet34_unet",
+  "checkpoint": "checkpoints/part_b_yousef_resnet34_unet_best.pth",
+  "split_csv": "splits/part_b_segmentation_val.csv",
+  "num_images": 3453,
+  "batch_size": 16,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050",
+  "val_pixel_acc_pct": 97.8,
+  "val_miou_pct": 92.24,
+  "val_mdice_pct": 95.94,
+  "total_eval_time_sec": 138.85,
+  "ms_per_image_total": 40.21,
+  "gpu_forward_time_sec": 21.85,
+  "ms_per_image_forward": 6.33
+}

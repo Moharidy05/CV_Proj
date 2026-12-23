@@ -1,0 +1,6 @@
+mode,epoch,train_loss,train_acc,val_loss,val_acc,epoch_time_sec
+segmented_predicted,1,1.1811,70.74,0.5445,83.25,146.99
+segmented_predicted,2,0.4649,86.98,0.446,86.08,97.76
+segmented_predicted,3,0.302,91.5,0.3992,86.77,98.2
+segmented_predicted,4,0.2196,93.96,0.3701,89.43,97.87
+segmented_predicted,5,0.1764,95.1,0.5198,84.45,100.52

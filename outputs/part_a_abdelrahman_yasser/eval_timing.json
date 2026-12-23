@@ -1,0 +1,16 @@
+{
+  "task": "part_a_classification",
+  "model": "efficientnet_b0",
+  "checkpoint": "checkpoints/part_a_abdelrahman_yasser_efficientnet_b0_best.pth",
+  "split_csv": "splits/part_a_classification_val.csv",
+  "num_images": 3453,
+  "batch_size": 32,
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050",
+  "val_acc_pct": 99.83,
+  "correct": 3447,
+  "total_eval_time_sec": 137.96,
+  "ms_per_image_total": 39.95,
+  "gpu_forward_time_sec": 10.54,
+  "ms_per_image_forward": 3.05
+}

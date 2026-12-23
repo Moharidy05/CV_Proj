@@ -1,0 +1,4 @@
+image_name,parent_class,parent_confidence,subclass,bird_cropped_pred,bird_cropped_sim,bird_segmented_pred,bird_segmented_sim,pet_confidence,det_score,det_box,inference_time_ms
+Black_Throated_Sparrow_0015_107079.jpg,bird,0.8696,Black_throated_Sparrow,Black_throated_Sparrow,0.8532,Black_throated_Sparrow,0.7445,,0.9999,"119.2,60.2,432.3,295.3",1217.66
+english_cocker_spaniel_13.jpg,dog,0.9496,english_cocker_spaniel,,,,,0.9952,,,155.41
+Ragdoll_12.jpg,cat,0.9936,Ragdoll,,,,,0.9881,,,272.97
