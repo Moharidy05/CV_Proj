@@ -1,0 +1,96 @@
+{
+  "map50": 0.9896029491320785,
+  "map75": 0.9434224252217693,
+  "map50_95": 0.8437158996559286,
+  "top1_mean_iou": 0.9118044684079345,
+  "top1_acc_iou50": 0.9912778020061055,
+  "no_detection_rate": 0.0,
+  "precision_iou50_s50": 0.9852750108271979,
+  "recall_iou50_s50": 0.9921500218054949,
+  "f1_iou50_s50": 0.9887005649717514,
+  "max_recall_iou50": 0.9952027911033581,
+  "ms_per_image": 17.379777321699198,
+  "split": "novel_species",
+  "protocol": "da_safe",
+  "manifest": {
+    "csv": "splits/part_d_bird_fewshot_val.csv",
+    "sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea",
+    "images": 2293
+  },
+  "num_images": 2293,
+  "partial": false,
+  "checkpoint": "outputs\\part_c\\runs\\20261210-033950_da-safe-e10\\checkpoints\\best.pth",
+  "checkpoint_protocol": "da_safe",
+  "run_id": "20261210-033950_da-safe-e10",
+  "device": "cuda",
+  "total_eval_time_s": 71.8,
+  "top1_score": {
+    "min": 0.2935,
+    "p01": 0.9817,
+    "p05": 0.9984,
+    "median": 0.9999,
+    "n_below_0.5": 2,
+    "n_below_0.85": 4,
+    "n_below_0.9": 7,
+    "lowest": [
+      {
+        "image_path": "Birds\\images\\Ruby_throated_Hummingbird\\Ruby_Throated_Hummingbird_0079_58075.jpg",
+        "score": 0.2935,
+        "iou": 0.4752
+      },
+      {
+        "image_path": "Birds\\images\\White_throated_Sparrow\\White_Throated_Sparrow_0028_129118.jpg",
+        "score": 0.3944,
+        "iou": 0.8025
+      },
+      {
+        "image_path": "Birds\\images\\California_Gull\\California_Gull_0088_41296.jpg",
+        "score": 0.522,
+        "iou": 0.785
+      },
+      {
+        "image_path": "Birds\\images\\Frigatebird\\Frigatebird_0129_43183.jpg",
+        "score": 0.6655,
+        "iou": 0.7403
+      },
+      {
+        "image_path": "Birds\\images\\Brandt_Cormorant\\Brandt_Cormorant_0013_23391.jpg",
+        "score": 0.874,
+        "iou": 0.8553
+      },
+      {
+        "image_path": "Birds\\images\\Pine_Grosbeak\\Pine_Grosbeak_0052_38804.jpg",
+        "score": 0.8856,
+        "iou": 0.8593
+      },
+      {
+        "image_path": "Birds\\images\\Fox_Sparrow\\Fox_Sparrow_0119_115512.jpg",
+        "score": 0.8941,
+        "iou": 0.7879
+      },
+      {
+        "image_path": "Birds\\images\\Brown_Creeper\\Brown_Creeper_0111_24590.jpg",
+        "score": 0.9008,
+        "iou": 0.8296
+      },
+      {
+        "image_path": "Birds\\images\\Northern_Fulmar\\Northern_Fulmar_0023_43809.jpg",
+        "score": 0.9024,
+        "iou": 0.9251
+      },
+      {
+        "image_path": "Birds\\images\\Least_Tern\\Least_Tern_0042_153809.jpg",
+        "score": 0.906,
+        "iou": 0.8505
+      }
+    ]
+  },
+  "crop_score_thr": 0.0,
+  "crop_at_frozen_thr": {
+    "score_thr": 0.0,
+    "kept_frac": 1.0,
+    "kept_acc_iou50": 0.9912778020061055,
+    "used_mean_iou": 0.9118044684079345,
+    "used_acc_iou50": 0.9912778020061055
+  }
+}

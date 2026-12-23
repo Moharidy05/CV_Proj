@@ -114,7 +114,7 @@ All splits are generated once deterministically (`seed=42`, `val_ratio=0.2`) by 
 
 ## 4. Training & Testing Times + Saved Training Logs
 
-All execution times and metrics below are directly measured on **NVIDIA GeForce RTX 3050** (CUDA) and recorded in `outputs/` (`eval_timing.json`, `training_history.csv`, `train_log.txt`, `submitted_10ep_run/`, and `eval_summary_*.json`).
+All execution times and metrics below are directly measured on **NVIDIA GeForce RTX 3050** (CUDA) and recorded in `outputs/` (`eval_timing.json`, `training_history.csv`, `train_log.txt`, and `eval_summary_*.json`).
 
 ### 4.1 Master Training, Inference Time & Metrics Summary
 
@@ -122,7 +122,7 @@ All execution times and metrics below are directly measured on **NVIDIA GeForce 
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Part A** (Parent Cls) | EfficientNet-B0 | `224x224` padded RGB | `13,811 / 3,453` (`80.0% / 20.0%`) | `1,909.20 s` (`31.82 min`, 8 ep) | `137.96 s` / `3,453` (`39.95 ms/img`; `3.05 ms` GPU fwd) | `99.94%` acc, `99.88%` F1 (`loss 0.2829`) | `99.83%` acc, `99.61%` F1 (`3,447 / 3,453`) |
 | **Part B** (4-Cls Seg) | ResNet34-UNet | `256x256` RGB + 4-cls mask | `13,811 / 3,453` (`80.0% / 20.0%`) | `7,273.66 s` (`121.23 min`, 15 ep) | `138.85 s` / `3,453` (`40.21 ms/img`; `6.33 ms` GPU fwd) | `98.34%` pix acc, `94.37%` mIoU (`loss 0.0640`) | `97.80%` pix acc, `92.24%` mIoU, `95.94%` mDice |
-| **Part C** (Bird Det) | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `7,308` tr / `597` sel / `620` test | `70.2 min` (`~4,212 s`, 10 ep submitted; 6-ep ref `39.3 m`) | `10.7 s` / `620` test (`11.85 ms/img`) | `train_sample` (600): `99.00%` mAP@0.5, `91.75%` mAP@0.5:0.95 | Test: `99.88%` mAP@0.5, `84.93%` mAP@0.5:0.95, `91.11%` IoU |
+| **Part C** (Bird Det) | Faster R-CNN MobileNetV3 | RGB + XYXY boxes (`da_safe`) | `7,308` tr / `597` sel / `620` test | `70.2 min` (`~4,212 s`, 10 ep) | `10.7 s` / `620` test (`11.85 ms/img`) | `train_sample` (600): `99.00%` mAP@0.5, `91.75%` mAP@0.5:0.95 | Test: `99.88%` mAP@0.5, `84.93%` mAP@0.5:0.95, `91.11%` IoU |
 | **Part D-a** (Bird Few-Shot) | ResNet-18 (from scratch) | Part C detected crop (`224x224`) | `7,613` base (`130` sp.) / `1,525` int (`26`) / `2,293` off (`39`) | `158.2 min` (`111.03m` S1 + `45.86m` S2) | `7.5 s` / `2,293` crops (`3.26 ms/img`; `2.96 ms` med fwd) | S1 best: `98.19%` acc; S2 best ep 16: `99.94%` ep acc (`loss 0.0029`) | Official (39 sp.): `78.48%` 1-shot, `90.58%` 5-shot, `62.42%` OS-F1 |
 | **Part D-b** (Bird Few-Shot) | ResNet-18 + BNNeck | Segmented black-BG (`224x224`) | `9,138 / 2,293` (`79.9% / 20.1%`; `156 / 39` sp.) | `2,095.72 s` (`34.93 min`, 12+5 ep) | `19.01 s` / `2,293` imgs (`8.29 ms/img`) | S1 ep 12: `92.27%` acc; S2 ep 5: `98.13%` acc (`loss 0.0632`) | Unseen (39 sp.): `84.26%` 1-shot, `93.43%` 5-shot, `69.53%` OS-F1 |
 | **Part E (Raw)** (Pet Cls) | ResNet-18 | Original RGB (`224x224`) | `4,669 / 1,164` (`80.0% / 20.0%`, 30 breeds) | `489.67 s` (`8.16 min`, 5 ep) | `11.16 s` / `1,164` (`9.58 ms/img`; `2.58 ms` GPU fwd) | `96.08%` acc (`loss 0.1502`; best ep 4: `95.59%`) | `88.57%` acc (`1,031 / 1,164`; cat `87.83%`, dog `88.89%`) |
@@ -141,8 +141,11 @@ ep 01: train_loss=0.2327 val_loss=0.1562 train_miou=0.7559 val_miou=0.8398 val_a
 ep 15: train_loss=0.0640 val_loss=0.0820 train_miou=0.9437 val_miou=0.9224 val_mdice=0.9594 val_acc=0.9780 (383.96s) | sum=7273.66s
 eval (n=3453, bs=16): 138.85s total (40.21 ms/img) | 21.85s GPU forward (6.33 ms/img) | mIoU=92.24%
 
-[Part C — outputs/part_c_saif_hendy/submitted_10ep_run/train_log.txt]
-Submitted 10-ep da_safe run (20261210-033950_da-safe-e10): 70.2 min | test (n=620): 10.7s (11.85 ms/img)
+[Part C — outputs/part_c_saif_hendy/train_log.txt]
+Epoch 01/10 | train 399s val 21s | loss 0.9411 | mAP50 0.9603 mAP50-95 0.6713 | top1 IoU 0.8158 | 19.6 ms/img
+Epoch 10/10 | train 316s val 10s | loss 0.3202 | mAP50 0.9898 mAP50-95 0.8551 | top1 IoU 0.9168 | 11.3 ms/img
+resumed once after ep 2: 14.4 min + 55.8 min = 70.2 min total
+=== 20261210-033950_da-safe-e10 finished in 70.2 min | test (n=620): 10.7s (11.85 ms/img) ===
 Official test: mAP50=0.9988, mAP75=0.9485, mAP50-95=0.8493, top1 IoU=0.9111 | train_sample(600): mAP50=0.9900
 
 [Part D-a — outputs/part_d_a_saif_hendy/{train_log.txt, trainingTerminalLog.png}]
@@ -209,7 +212,7 @@ seg ep 5/5: train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s |
 
 - **Protocol:** `da_safe` leakage-free split (`7,308` train / `597` selection / `613` calibration / `620` official test; `0` overlap with Part D's 39 unseen species).
 - **Checkpoint:** `checkpoints/part_c_saif_hendy_fasterrcnn_mobilenetv3_best.pth` (submitted run `20261210-033950_da-safe-e10`, Epoch 10 / 10, frozen `crop_score_thr = 0.0`, `0%` no-detection rate).
-- **Artifacts:** `outputs/part_c_saif_hendy/submitted_10ep_run/` (submitted 10-ep run logs/metrics/curves) and `outputs/part_c_saif_hendy/` (6-ep local reference run).
+- **Artifacts:** `outputs/part_c_saif_hendy/` (10-ep run log, history, curves, metrics & test samples).
 
 | Evaluation Subset | Images | mAP@0.5 | mAP@0.75 | mAP@0.5:0.95 | Precision | Recall | F1 | Top-Box Mean IoU | Top-Box IoU ≥ 0.5 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -217,7 +220,6 @@ seg ep 5/5: train loss 0.1764 acc 95.10% | val loss 0.5198 acc 84.45% | 100.5s |
 | `calibration` (10 ep) | 613 | 99.01% | 95.44% | 84.83% | 99.35% | 99.67% | 99.51% | 91.40% | 99.51% |
 | `selection` (Ep 10 best) | 597 | 98.98% | 94.30% | 85.51% | 99.00% | 99.50% | 99.25% | 91.68% | 99.33% |
 | `train_sample` (600 train imgs, 10 ep) | 600 | 99.00% | 98.99% | 91.75% | 99.83% | 99.83% | 99.83% | 94.54% | 99.83% |
-| *Separate 6-ep run (`test`, ref only)* | *620* | *98.92%* | *94.30%* | *83.58%* | *98.56%* | *99.19%* | *98.87%* | *90.63%* | *99.03%* |
 
 ![Part C Bird Detection Official Test Predictions (10-Epoch Submitted Model)](figures/part_c_detection_samples_10ep.png)
 

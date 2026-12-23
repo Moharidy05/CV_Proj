@@ -15,3 +15,6 @@ pred_masks/
 *.safetensors
 .DS_Store
 Thumbs.db
+# local training work folders (checkpoints, crops); results to show are in outputs/part_*_saif_hendy/
+outputs/part_c/
+outputs/part_d_a/

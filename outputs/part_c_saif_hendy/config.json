@@ -1,7 +1,7 @@
 {
-  "run_id": "20261216-031112_local-da-safe",
+  "run_id": "20261210-033950_da-safe-e10",
   "seed": 42,
-  "epochs": 6,
+  "epochs": 10,
   "batch_size": 4,
   "lr": 0.01,
   "momentum": 0.9,
@@ -10,7 +10,7 @@
   "scheduler": "CosineAnnealingLR(T_max=epochs, eta_min=lr*0.01), stepped once per epoch after training",
   "grad_clip_norm": 10.0,
   "amp": true,
-  "workers": 2,
+  "workers": 0,
   "pretrained": "COCO_V1",
   "max_train": null,
   "max_val": null,
@@ -21,10 +21,10 @@
     "roles": {
       "train": {
         "csv": "splits/part_c_detection_train.csv",
-        "sha256": "f90130020c339f7f05d3058043dc694ec5345a9106cc9003a07c5431cdd7feec",
+        "sha256": "dfbce36905dc1f8b255eb71e28acb73a039ecf817a181720437644372fcbc927",
         "images": 7308,
         "exclude_csv": "splits/part_d_bird_fewshot_val.csv",
-        "exclude_sha256": "583aff9fb786bdef9e9ad21d06c2eb3b19894025be60cd4d31fd2309911d2193"
+        "exclude_sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea"
       },
       "selection": {
         "csv": "splits/part_d_a_safe_detector/checkpoint_selection.csv",
@@ -43,7 +43,7 @@
       },
       "novel_species": {
         "csv": "splits/part_d_bird_fewshot_val.csv",
-        "sha256": "583aff9fb786bdef9e9ad21d06c2eb3b19894025be60cd4d31fd2309911d2193",
+        "sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea",
         "images": 2293
       }
     }
@@ -60,14 +60,14 @@
     "norm_layer": "FrozenBatchNorm2d"
   },
   "env": {
-    "python": "3.13.9",
+    "python": "3.11.9",
     "torch": "2.6.0+cu124",
     "torchvision": "0.21.0+cu124",
     "device": "cuda",
-    "gpu": "NVIDIA GeForce RTX 3050",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
     "cudnn_deterministic": true,
     "cudnn_benchmark": false,
-    "commit": "5c4a5a4a75b49333dbe31080d1320e810b4d467e",
+    "commit": "85775a4e06542799778a822e9b14fa8fbb5b6937",
     "dirty_worktree": true
   }
 }
