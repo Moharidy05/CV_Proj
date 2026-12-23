@@ -1,0 +1,4 @@
+image_name,parent_class,parent_confidence,subclass,bird_cropped_pred,bird_cropped_sim,bird_segmented_pred,bird_segmented_sim,pet_confidence,det_score,det_box,inference_time_ms
+Sayornis_0002_98596.jpg,bird,0.8338,Sayornis,Sayornis,0.8493,Sayornis,0.7761,,0.9999,"129.3,117.1,265.7,209.5",1489.98
+Ragdoll_42.jpg,cat,0.9932,Ragdoll,,,,,0.9986,,,155.83
+newfoundland_36.jpg,dog,0.9414,newfoundland,,,,,0.9901,,,156.5

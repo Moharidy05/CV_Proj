@@ -1,0 +1,7 @@
+{
+  "model_name": "efficientnet_b0",
+  "epochs": 8,
+  "best_epoch": 8,
+  "best_val_acc": 99.83,
+  "total_train_time_sec": 1909.2
+}

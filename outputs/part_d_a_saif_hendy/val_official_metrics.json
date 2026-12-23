@@ -1,0 +1,69 @@
+{
+  "split": "val_official",
+  "protocol": "da_fewshot_v1",
+  "partial": false,
+  "checkpoint": "C:\\Users\\seifa\\OneDrive\\Desktop\\ComputerVisionProject\\CV_Proj\\outputs\\part_d_a\\runs\\20261213-231635_scratch-r18\\checkpoints\\stage2_best.pth",
+  "run_id": "20261213-231635_scratch-r18",
+  "manifests": {
+    "train_csv": {
+      "path": "splits/part_d_bird_fewshot_train.csv",
+      "sha256": "507138d565cabd243cf07d4198b6349999ba80eae4b858401c8c235f1eadb81a"
+    },
+    "val_csv": {
+      "path": "splits/part_d_bird_fewshot_val.csv",
+      "sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea"
+    },
+    "crops_csv": {
+      "path": "outputs/part_c/runs/20261210-033950_da-safe-e10/fewshot_crops/detected_crops.csv",
+      "sha256": "f81180583689bd574f8184fe17f0bcbfd92b90df145f534a547bd381abd79d65"
+    }
+  },
+  "images": 2293,
+  "species": 39,
+  "5way_1shot": {
+    "acc": 0.7847866666666666,
+    "ci95": 0.00622411531834136,
+    "n_way": 5,
+    "k_shot": 1,
+    "q_query": 15,
+    "episodes": 1000,
+    "seed": 401
+  },
+  "5way_5shot": {
+    "acc": 0.9057733333333333,
+    "ci95": 0.0035106860491454597,
+    "n_way": 5,
+    "k_shot": 5,
+    "q_query": 15,
+    "episodes": 1000,
+    "seed": 405
+  },
+  "embed_time_s": 7.5,
+  "batched_ms_per_image_incl_loading": 3.26,
+  "timing": {
+    "single_image_ms_median": 2.96,
+    "single_image_ms_mean": 3.26,
+    "images_timed": 100,
+    "note": "encoder forward on a preprocessed 224x224 tensor; excludes image loading and the Part C detector"
+  },
+  "anchor_episodes": {
+    "n_candidates": 5,
+    "episodes": 2000,
+    "seed": 501,
+    "balanced": "half match / half non-match"
+  },
+  "no_match_thr": 0.355,
+  "open_set_at_frozen_thr": {
+    "thr": 0.355,
+    "accuracy": 0.6795,
+    "precision": 0.6358921161825726,
+    "recall": 0.613,
+    "f1": 0.6242362525458248,
+    "tp": 613,
+    "fp": 351,
+    "fn": 387,
+    "tn": 746,
+    "closed_set_top1": 0.767,
+    "no_match_rate": 0.518
+  }
+}

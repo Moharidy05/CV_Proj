@@ -1,0 +1,130 @@
+=== Part D-a 20261213-231635_scratch-r18 started 2026-12-13 23:16:36 ===
+run_dir=C:\Users\seifa\OneDrive\Desktop\ComputerVisionProject\CV_Proj\outputs\part_d_a\runs\20261213-231635_scratch-r18 | device=cuda | protocol=da_fewshot_v1 | roles loaded: train_base, val_internal
+from scratch: {'arch': 'resnet18', 'weights': None, 'init': 'torchvision default (Kaiming normal for conv, BN weight 1 / bias 0, linear default)', 'pretrained_weights_loaded': 0, 'bn_stats_fresh': True, 'matches_seeded_weights_none_build': True, 'encoder_params': 11176512}
+[stage 1] train_base 7613 images / 130 species | val_internal 1525 / 26 | 118 iterations per epoch
+[stage 1] from-scratch check: {'arch': 'resnet18', 'weights': None, 'init': 'torchvision default (Kaiming normal for conv, BN weight 1 / bias 0, linear default)', 'pretrained_weights_loaded': 0, 'bn_stats_fresh': True, 'matches_seeded_weights_none_build': True, 'encoder_params': 11176512}
+S1 epoch 001/100 | loss 5.0679 acc 0.0205 | val_internal 5w1s 0.3284±0.0069 5w5s 0.4021±0.0072 | lr 0.03362 | 56s+5s | best
+S1 epoch 002/100 | loss 4.4452 acc 0.0738 | val_internal 5w1s 0.4728±0.0084 5w5s 0.6103±0.0085 | lr 0.06695 | 50s+4s | best
+S1 epoch 003/100 | loss 3.9508 acc 0.1380 | val_internal 5w1s 0.5368±0.0088 5w5s 0.6858±0.0080 | lr 0.10000 | 55s+4s | best
+S1 epoch 004/100 | loss 3.5091 acc 0.2250 | val_internal 5w1s 0.6030±0.0090 5w5s 0.7565±0.0072 | lr 0.09997 | 62s+7s | best
+S1 epoch 005/100 | loss 3.1456 acc 0.3097 | val_internal 5w1s 0.6482±0.0089 5w5s 0.8041±0.0068 | lr 0.09990 | 51s+4s | best
+S1 epoch 006/100 | loss 2.8686 acc 0.3880 | val_internal 5w1s 0.6704±0.0087 5w5s 0.8186±0.0066 | lr 0.09977 | 50s+4s | best
+S1 epoch 007/100 | loss 2.6484 acc 0.4465 | val_internal 5w1s 0.6866±0.0085 5w5s 0.8394±0.0063 | lr 0.09959 | 48s+4s | best
+S1 epoch 008/100 | loss 2.4735 acc 0.5004 | val_internal 5w1s 0.6874±0.0086 5w5s 0.8425±0.0060 | lr 0.09935 | 48s+5s | best
+S1 epoch 009/100 | loss 2.3458 acc 0.5293 | val_internal 5w1s 0.6932±0.0083 5w5s 0.8533±0.0053 | lr 0.09907 | 48s+4s | best
+S1 epoch 010/100 | loss 2.2037 acc 0.5734 | val_internal 5w1s 0.6997±0.0084 5w5s 0.8565±0.0058 | lr 0.09873 | 53s+5s | best
+S1 epoch 011/100 | loss 2.1110 acc 0.6074 | val_internal 5w1s 0.7186±0.0084 5w5s 0.8738±0.0051 | lr 0.09835 | 53s+5s | best
+S1 epoch 012/100 | loss 2.0101 acc 0.6396 | val_internal 5w1s 0.7541±0.0080 5w5s 0.8955±0.0047 | lr 0.09791 | 50s+5s | best
+S1 epoch 013/100 | loss 1.9257 acc 0.6626 | val_internal 5w1s 0.7266±0.0083 5w5s 0.8830±0.0050 | lr 0.09743 | 49s+5s
+S1 epoch 014/100 | loss 1.8644 acc 0.6834 | val_internal 5w1s 0.7386±0.0085 5w5s 0.8846±0.0049 | lr 0.09689 | 52s+5s
+S1 epoch 015/100 | loss 1.7970 acc 0.7017 | val_internal 5w1s 0.7408±0.0082 5w5s 0.8897±0.0048 | lr 0.09631 | 50s+5s
+S1 epoch 016/100 | loss 1.7384 acc 0.7201 | val_internal 5w1s 0.7133±0.0087 5w5s 0.8756±0.0051 | lr 0.09568 | 49s+5s
+S1 epoch 017/100 | loss 1.6871 acc 0.7328 | val_internal 5w1s 0.7390±0.0086 5w5s 0.8815±0.0055 | lr 0.09500 | 49s+4s
+S1 epoch 018/100 | loss 1.6399 acc 0.7491 | val_internal 5w1s 0.7387±0.0080 5w5s 0.8951±0.0048 | lr 0.09427 | 48s+4s
+S1 epoch 019/100 | loss 1.5776 acc 0.7725 | val_internal 5w1s 0.7179±0.0082 5w5s 0.8770±0.0050 | lr 0.09350 | 48s+4s
+S1 epoch 020/100 | loss 1.5666 acc 0.7718 | val_internal 5w1s 0.7240±0.0079 5w5s 0.8858±0.0047 | lr 0.09269 | 48s+4s
+S1 epoch 021/100 | loss 1.5338 acc 0.7872 | val_internal 5w1s 0.7244±0.0079 5w5s 0.8716±0.0051 | lr 0.09182 | 50s+5s
+S1 epoch 022/100 | loss 1.5053 acc 0.7970 | val_internal 5w1s 0.6598±0.0086 5w5s 0.8259±0.0064 | lr 0.09092 | 50s+5s
+S1 epoch 023/100 | loss 1.4680 acc 0.8065 | val_internal 5w1s 0.7490±0.0082 5w5s 0.8967±0.0046 | lr 0.08997 | 50s+4s
+S1 epoch 024/100 | loss 1.4348 acc 0.8157 | val_internal 5w1s 0.7556±0.0079 5w5s 0.8960±0.0046 | lr 0.08899 | 48s+4s | best
+S1 epoch 025/100 | loss 1.3873 acc 0.8363 | val_internal 5w1s 0.7180±0.0082 5w5s 0.8802±0.0049 | lr 0.08796 | 48s+4s
+S1 epoch 026/100 | loss 1.4005 acc 0.8273 | val_internal 5w1s 0.7256±0.0083 5w5s 0.8803±0.0051 | lr 0.08689 | 48s+4s
+S1 epoch 027/100 | loss 1.3751 acc 0.8381 | val_internal 5w1s 0.7100±0.0085 5w5s 0.8735±0.0049 | lr 0.08578 | 49s+4s
+S1 epoch 028/100 | loss 1.3654 acc 0.8431 | val_internal 5w1s 0.7541±0.0082 5w5s 0.8894±0.0051 | lr 0.08464 | 49s+4s
+S1 epoch 029/100 | loss 1.3528 acc 0.8432 | val_internal 5w1s 0.7546±0.0084 5w5s 0.8962±0.0047 | lr 0.08346 | 48s+4s
+S1 epoch 030/100 | loss 1.3125 acc 0.8591 | val_internal 5w1s 0.7530±0.0083 5w5s 0.8958±0.0048 | lr 0.08225 | 48s+4s
+S1 epoch 031/100 | loss 1.3137 acc 0.8570 | val_internal 5w1s 0.7551±0.0082 5w5s 0.8944±0.0048 | lr 0.08100 | 48s+4s
+S1 epoch 032/100 | loss 1.2827 acc 0.8665 | val_internal 5w1s 0.7508±0.0084 5w5s 0.8936±0.0048 | lr 0.07973 | 49s+4s
+S1 epoch 033/100 | loss 1.2624 acc 0.8765 | val_internal 5w1s 0.7532±0.0082 5w5s 0.8970±0.0048 | lr 0.07842 | 49s+5s
+S1 epoch 034/100 | loss 1.2470 acc 0.8845 | val_internal 5w1s 0.7415±0.0084 5w5s 0.8822±0.0049 | lr 0.07708 | 48s+4s
+S1 epoch 035/100 | loss 1.2490 acc 0.8766 | val_internal 5w1s 0.7527±0.0080 5w5s 0.8969±0.0045 | lr 0.07571 | 48s+4s
+S1 epoch 036/100 | loss 1.2183 acc 0.8921 | val_internal 5w1s 0.7593±0.0083 5w5s 0.8980±0.0048 | lr 0.07432 | 48s+4s | best
+S1 epoch 037/100 | loss 1.1983 acc 0.8974 | val_internal 5w1s 0.7487±0.0079 5w5s 0.8904±0.0050 | lr 0.07290 | 48s+4s
+S1 epoch 038/100 | loss 1.1950 acc 0.9006 | val_internal 5w1s 0.7258±0.0082 5w5s 0.8822±0.0049 | lr 0.07146 | 49s+4s
+S1 epoch 039/100 | loss 1.1991 acc 0.8992 | val_internal 5w1s 0.7412±0.0082 5w5s 0.8948±0.0048 | lr 0.07000 | 49s+4s
+S1 epoch 040/100 | loss 1.1757 acc 0.9053 | val_internal 5w1s 0.7011±0.0083 5w5s 0.8683±0.0052 | lr 0.06851 | 49s+4s
+S1 epoch 041/100 | loss 1.1365 acc 0.9199 | val_internal 5w1s 0.7494±0.0078 5w5s 0.8886±0.0048 | lr 0.06701 | 48s+4s
+S1 epoch 042/100 | loss 1.1521 acc 0.9138 | val_internal 5w1s 0.7561±0.0078 5w5s 0.8970±0.0048 | lr 0.06549 | 48s+5s
+S1 epoch 043/100 | loss 1.1430 acc 0.9158 | val_internal 5w1s 0.7651±0.0080 5w5s 0.9028±0.0046 | lr 0.06396 | 49s+5s | best
+S1 epoch 044/100 | loss 1.1153 acc 0.9277 | val_internal 5w1s 0.7547±0.0082 5w5s 0.8995±0.0046 | lr 0.06241 | 49s+4s
+S1 epoch 045/100 | loss 1.1224 acc 0.9232 | val_internal 5w1s 0.7312±0.0081 5w5s 0.8828±0.0049 | lr 0.06084 | 49s+5s
+S1 epoch 046/100 | loss 1.1058 acc 0.9285 | val_internal 5w1s 0.7475±0.0080 5w5s 0.8952±0.0045 | lr 0.05927 | 48s+5s
+S1 epoch 047/100 | loss 1.0818 acc 0.9362 | val_internal 5w1s 0.6949±0.0083 5w5s 0.8639±0.0051 | lr 0.05769 | 48s+4s
+S1 epoch 048/100 | loss 1.0698 acc 0.9439 | val_internal 5w1s 0.7595±0.0082 5w5s 0.9029±0.0045 | lr 0.05610 | 48s+5s
+S1 epoch 049/100 | loss 1.0605 acc 0.9419 | val_internal 5w1s 0.7162±0.0087 5w5s 0.8732±0.0049 | lr 0.05450 | 49s+4s
+S1 epoch 050/100 | loss 1.0274 acc 0.9517 | val_internal 5w1s 0.7376±0.0085 5w5s 0.8880±0.0048 | lr 0.05290 | 48s+5s
+S1 epoch 051/100 | loss 1.0334 acc 0.9501 | val_internal 5w1s 0.7416±0.0083 5w5s 0.8897±0.0049 | lr 0.05130 | 49s+5s
+S1 epoch 052/100 | loss 1.0322 acc 0.9529 | val_internal 5w1s 0.7512±0.0083 5w5s 0.8948±0.0049 | lr 0.04970 | 49s+5s
+S1 epoch 053/100 | loss 1.0055 acc 0.9592 | val_internal 5w1s 0.7500±0.0079 5w5s 0.8963±0.0045 | lr 0.04810 | 49s+5s
+S1 epoch 054/100 | loss 1.0093 acc 0.9592 | val_internal 5w1s 0.7538±0.0082 5w5s 0.8937±0.0050 | lr 0.04650 | 48s+5s
+S1 epoch 055/100 | loss 1.0010 acc 0.9604 | val_internal 5w1s 0.7225±0.0085 5w5s 0.8719±0.0052 | lr 0.04490 | 49s+5s
+S1 epoch 056/100 | loss 0.9851 acc 0.9646 | val_internal 5w1s 0.7529±0.0079 5w5s 0.8996±0.0047 | lr 0.04331 | 49s+5s
+S1 epoch 057/100 | loss 0.9811 acc 0.9660 | val_internal 5w1s 0.7535±0.0078 5w5s 0.9004±0.0045 | lr 0.04173 | 49s+5s
+S1 epoch 058/100 | loss 0.9647 acc 0.9699 | val_internal 5w1s 0.7452±0.0083 5w5s 0.8930±0.0046 | lr 0.04016 | 48s+4s
+S1 epoch 059/100 | loss 0.9638 acc 0.9725 | val_internal 5w1s 0.7450±0.0082 5w5s 0.8894±0.0046 | lr 0.03859 | 47s+4s
+S1 epoch 060/100 | loss 0.9515 acc 0.9750 | val_internal 5w1s 0.7660±0.0081 5w5s 0.9026±0.0046 | lr 0.03704 | 48s+5s | best
+S1 epoch 061/100 | loss 0.9409 acc 0.9780 | val_internal 5w1s 0.7632±0.0084 5w5s 0.8940±0.0053 | lr 0.03551 | 49s+5s
+S1 epoch 062/100 | loss 0.9382 acc 0.9780 | val_internal 5w1s 0.7464±0.0085 5w5s 0.8868±0.0051 | lr 0.03399 | 49s+5s
+S1 epoch 063/100 | loss 0.9384 acc 0.9779 | val_internal 5w1s 0.7400±0.0080 5w5s 0.8864±0.0048 | lr 0.03249 | 48s+4s
+S1 epoch 064/100 | loss 0.9262 acc 0.9811 | val_internal 5w1s 0.7683±0.0080 5w5s 0.9009±0.0046 | lr 0.03100 | 49s+4s | best
+S1 epoch 065/100 | loss 0.9212 acc 0.9819 | val_internal 5w1s 0.7780±0.0083 5w5s 0.9040±0.0045 | lr 0.02954 | 48s+4s | best
+S1 epoch 066/100 | loss 0.9028 acc 0.9858 | val_internal 5w1s 0.7534±0.0082 5w5s 0.8888±0.0050 | lr 0.02810 | 49s+4s
+S1 epoch 067/100 | loss 0.8954 acc 0.9862 | val_internal 5w1s 0.7521±0.0083 5w5s 0.8949±0.0046 | lr 0.02668 | 50s+5s
+S1 epoch 068/100 | loss 0.8978 acc 0.9857 | val_internal 5w1s 0.7660±0.0079 5w5s 0.8950±0.0046 | lr 0.02529 | 54s+5s
+S1 epoch 069/100 | loss 0.8911 acc 0.9885 | val_internal 5w1s 0.7608±0.0083 5w5s 0.8943±0.0046 | lr 0.02392 | 49s+4s
+S1 epoch 070/100 | loss 0.8780 acc 0.9923 | val_internal 5w1s 0.7664±0.0081 5w5s 0.8986±0.0045 | lr 0.02258 | 48s+4s
+S1 epoch 071/100 | loss 0.8717 acc 0.9919 | val_internal 5w1s 0.7635±0.0081 5w5s 0.8985±0.0046 | lr 0.02127 | 48s+5s
+S1 epoch 072/100 | loss 0.8688 acc 0.9926 | val_internal 5w1s 0.7604±0.0078 5w5s 0.8981±0.0044 | lr 0.02000 | 50s+5s
+S1 epoch 073/100 | loss 0.8577 acc 0.9944 | val_internal 5w1s 0.7464±0.0083 5w5s 0.8873±0.0047 | lr 0.01875 | 50s+4s
+S1 epoch 074/100 | loss 0.8580 acc 0.9936 | val_internal 5w1s 0.7526±0.0081 5w5s 0.8926±0.0048 | lr 0.01754 | 49s+5s
+S1 epoch 075/100 | loss 0.8621 acc 0.9923 | val_internal 5w1s 0.7568±0.0079 5w5s 0.8918±0.0048 | lr 0.01636 | 52s+7s
+S1 epoch 076/100 | loss 0.8602 acc 0.9935 | val_internal 5w1s 0.7622±0.0081 5w5s 0.8952±0.0047 | lr 0.01522 | 64s+7s
+S1 epoch 077/100 | loss 0.8539 acc 0.9939 | val_internal 5w1s 0.7490±0.0081 5w5s 0.8890±0.0049 | lr 0.01411 | 65s+8s
+S1 epoch 078/100 | loss 0.8483 acc 0.9952 | val_internal 5w1s 0.7580±0.0082 5w5s 0.8920±0.0049 | lr 0.01304 | 65s+7s
+S1 epoch 079/100 | loss 0.8470 acc 0.9954 | val_internal 5w1s 0.7606±0.0080 5w5s 0.8960±0.0048 | lr 0.01201 | 82s+13s
+S1 epoch 080/100 | loss 0.8435 acc 0.9959 | val_internal 5w1s 0.7625±0.0081 5w5s 0.8957±0.0047 | lr 0.01103 | 117s+10s
+S1 epoch 081/100 | loss 0.8413 acc 0.9963 | val_internal 5w1s 0.7582±0.0084 5w5s 0.8930±0.0048 | lr 0.01008 | 108s+10s
+S1 epoch 082/100 | loss 0.8352 acc 0.9983 | val_internal 5w1s 0.7535±0.0080 5w5s 0.8906±0.0047 | lr 0.00918 | 83s+5s
+S1 epoch 083/100 | loss 0.8350 acc 0.9968 | val_internal 5w1s 0.7588±0.0082 5w5s 0.8917±0.0047 | lr 0.00831 | 73s+7s
+S1 epoch 084/100 | loss 0.8346 acc 0.9976 | val_internal 5w1s 0.7601±0.0082 5w5s 0.8915±0.0049 | lr 0.00750 | 102s+14s
+S1 epoch 085/100 | loss 0.8331 acc 0.9979 | val_internal 5w1s 0.7603±0.0084 5w5s 0.8940±0.0047 | lr 0.00673 | 81s+12s
+S1 epoch 086/100 | loss 0.8322 acc 0.9984 | val_internal 5w1s 0.7587±0.0084 5w5s 0.8923±0.0049 | lr 0.00600 | 121s+12s
+S1 epoch 087/100 | loss 0.8298 acc 0.9983 | val_internal 5w1s 0.7643±0.0082 5w5s 0.8957±0.0049 | lr 0.00532 | 122s+5s
+S1 epoch 088/100 | loss 0.8309 acc 0.9972 | val_internal 5w1s 0.7604±0.0083 5w5s 0.8957±0.0048 | lr 0.00469 | 61s+7s
+S1 epoch 089/100 | loss 0.8311 acc 0.9981 | val_internal 5w1s 0.7658±0.0083 5w5s 0.8964±0.0048 | lr 0.00411 | 62s+7s
+S1 epoch 090/100 | loss 0.8302 acc 0.9976 | val_internal 5w1s 0.7636±0.0084 5w5s 0.8942±0.0049 | lr 0.00357 | 104s+13s
+S1 epoch 091/100 | loss 0.8300 acc 0.9979 | val_internal 5w1s 0.7586±0.0084 5w5s 0.8917±0.0048 | lr 0.00309 | 127s+11s
+S1 epoch 092/100 | loss 0.8273 acc 0.9985 | val_internal 5w1s 0.7613±0.0085 5w5s 0.8938±0.0048 | lr 0.00265 | 114s+13s
+S1 epoch 093/100 | loss 0.8272 acc 0.9983 | val_internal 5w1s 0.7661±0.0084 5w5s 0.8951±0.0047 | lr 0.00227 | 110s+8s
+S1 epoch 094/100 | loss 0.8243 acc 0.9995 | val_internal 5w1s 0.7653±0.0084 5w5s 0.8949±0.0048 | lr 0.00193 | 70s+7s
+S1 epoch 095/100 | loss 0.8284 acc 0.9975 | val_internal 5w1s 0.7639±0.0084 5w5s 0.8938±0.0048 | lr 0.00165 | 71s+7s
+S1 epoch 096/100 | loss 0.8256 acc 0.9988 | val_internal 5w1s 0.7613±0.0083 5w5s 0.8944±0.0048 | lr 0.00142 | 100s+12s
+S1 epoch 097/100 | loss 0.8245 acc 0.9988 | val_internal 5w1s 0.7614±0.0083 5w5s 0.8936±0.0047 | lr 0.00123 | 118s+12s
+S1 epoch 098/100 | loss 0.8248 acc 0.9988 | val_internal 5w1s 0.7644±0.0084 5w5s 0.8949±0.0048 | lr 0.00110 | 117s+12s
+S1 epoch 099/100 | loss 0.8256 acc 0.9980 | val_internal 5w1s 0.7638±0.0084 5w5s 0.8935±0.0048 | lr 0.00103 | 123s+11s
+S1 epoch 100/100 | loss 0.8266 acc 0.9987 | val_internal 5w1s 0.7636±0.0083 5w5s 0.8936±0.0047 | lr 0.00100 | 117s+13s
+[stage 1] done | best val_internal mean(1-shot, 5-shot) 0.8410 at epoch 65
+[stage 2] initialised from stage1_best.pth (epoch 65), 130-class head discarded | 5-way 5-shot 10-query, 200 episodes per epoch
+S2 epoch 000 (stage-1 weights) | val_internal 5w1s 0.7780 5w5s 0.9040
+S2 epoch 001/20 | proto loss 0.0280 episode acc 0.9970 | val_internal 5w1s 0.7949±0.0079 5w5s 0.9137±0.0045 | T 18.48 lr 0.00497 | 236s+12s | best
+S2 epoch 002/20 | proto loss 0.0097 episode acc 0.9981 | val_internal 5w1s 0.7948±0.0079 5w5s 0.9111±0.0045 | T 21.61 lr 0.00488 | 257s+12s
+S2 epoch 003/20 | proto loss 0.0085 episode acc 0.9978 | val_internal 5w1s 0.7971±0.0081 5w5s 0.9113±0.0045 | T 24.09 lr 0.00473 | 267s+15s
+S2 epoch 004/20 | proto loss 0.0070 episode acc 0.9981 | val_internal 5w1s 0.7938±0.0081 5w5s 0.9102±0.0046 | T 25.50 lr 0.00453 | 251s+10s
+S2 epoch 005/20 | proto loss 0.0063 episode acc 0.9984 | val_internal 5w1s 0.7934±0.0080 5w5s 0.9104±0.0045 | T 26.80 lr 0.00428 | 173s+5s
+S2 epoch 006/20 | proto loss 0.0048 episode acc 0.9988 | val_internal 5w1s 0.7963±0.0080 5w5s 0.9111±0.0046 | T 28.00 lr 0.00398 | 98s+5s
+S2 epoch 007/20 | proto loss 0.0050 episode acc 0.9983 | val_internal 5w1s 0.7924±0.0078 5w5s 0.9110±0.0043 | T 28.58 lr 0.00365 | 98s+5s
+S2 epoch 008/20 | proto loss 0.0042 episode acc 0.9988 | val_internal 5w1s 0.7957±0.0079 5w5s 0.9104±0.0045 | T 29.09 lr 0.00329 | 100s+5s
+S2 epoch 009/20 | proto loss 0.0048 episode acc 0.9985 | val_internal 5w1s 0.7925±0.0081 5w5s 0.9111±0.0045 | T 29.40 lr 0.00291 | 98s+4s
+S2 epoch 010/20 | proto loss 0.0043 episode acc 0.9989 | val_internal 5w1s 0.7912±0.0080 5w5s 0.9106±0.0045 | T 29.68 lr 0.00252 | 96s+5s
+S2 epoch 011/20 | proto loss 0.0042 episode acc 0.9990 | val_internal 5w1s 0.7946±0.0080 5w5s 0.9124±0.0045 | T 30.02 lr 0.00214 | 96s+4s
+S2 epoch 012/20 | proto loss 0.0050 episode acc 0.9987 | val_internal 5w1s 0.7935±0.0081 5w5s 0.9121±0.0046 | T 30.25 lr 0.00176 | 96s+4s
+S2 epoch 013/20 | proto loss 0.0047 episode acc 0.9984 | val_internal 5w1s 0.7931±0.0078 5w5s 0.9135±0.0043 | T 30.39 lr 0.00140 | 96s+4s
+S2 epoch 014/20 | proto loss 0.0028 episode acc 0.9990 | val_internal 5w1s 0.7962±0.0078 5w5s 0.9129±0.0044 | T 30.46 lr 0.00107 | 94s+4s | best
+S2 epoch 015/20 | proto loss 0.0043 episode acc 0.9987 | val_internal 5w1s 0.7930±0.0080 5w5s 0.9117±0.0046 | T 30.53 lr 0.00077 | 96s+4s
+S2 epoch 016/20 | proto loss 0.0029 episode acc 0.9994 | val_internal 5w1s 0.7974±0.0079 5w5s 0.9147±0.0044 | T 30.58 lr 0.00052 | 96s+4s | best
+S2 epoch 017/20 | proto loss 0.0038 episode acc 0.9990 | val_internal 5w1s 0.7963±0.0079 5w5s 0.9143±0.0044 | T 30.62 lr 0.00032 | 95s+4s
+S2 epoch 018/20 | proto loss 0.0035 episode acc 0.9987 | val_internal 5w1s 0.7968±0.0081 5w5s 0.9134±0.0046 | T 30.65 lr 0.00017 | 96s+4s
+S2 epoch 019/20 | proto loss 0.0037 episode acc 0.9988 | val_internal 5w1s 0.7977±0.0080 5w5s 0.9142±0.0045 | T 30.65 lr 0.00008 | 97s+4s
+S2 epoch 020/20 | proto loss 0.0034 episode acc 0.9989 | val_internal 5w1s 0.7958±0.0080 5w5s 0.9124±0.0044 | T 30.66 lr 0.00005 | 95s+4s
+[stage 2] done | best val_internal mean(1-shot, 5-shot) 0.8561 at epoch 16 (epoch 0 = stage-1 weights)
+=== 20261213-231635_scratch-r18 finished in 158.2 min ===

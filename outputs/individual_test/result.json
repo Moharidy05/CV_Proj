@@ -1,0 +1,56 @@
+{
+  "anchor": "D:\\Computer Vision Project\\data\\raw\\Birds\\images\\Blue_headed_Vireo\\Blue_Headed_Vireo_0116_156049.jpg",
+  "candidates": [
+    "random_val_unseen"
+  ],
+  "mode": "both",
+  "result": "Blue_headed_Vireo",
+  "best_candidate": "Blue_headed_Vireo",
+  "best_similarity": 0.7318,
+  "threshold": 0.3625,
+  "matched": true,
+  "inference_time_ms": 7539.79,
+  "ranked_candidates": [
+    {
+      "rank": 1,
+      "candidate": "Blue_headed_Vireo",
+      "num_images": 3,
+      "similarity": 0.7318,
+      "sim_cropped": 0.843,
+      "sim_segmented": 0.6206
+    },
+    {
+      "rank": 2,
+      "candidate": "Warbling_Vireo",
+      "num_images": 3,
+      "similarity": 0.3847,
+      "sim_cropped": 0.4171,
+      "sim_segmented": 0.3523
+    },
+    {
+      "rank": 3,
+      "candidate": "Pine_Grosbeak",
+      "num_images": 3,
+      "similarity": 0.0616,
+      "sim_cropped": 0.2435,
+      "sim_segmented": -0.1204
+    },
+    {
+      "rank": 4,
+      "candidate": "Scissor_tailed_Flycatcher",
+      "num_images": 3,
+      "similarity": -0.0001,
+      "sim_cropped": 0.2108,
+      "sim_segmented": -0.211
+    },
+    {
+      "rank": 5,
+      "candidate": "Brandt_Cormorant",
+      "num_images": 3,
+      "similarity": -0.0455,
+      "sim_cropped": 0.1265,
+      "sim_segmented": -0.2176
+    }
+  ],
+  "anchor_gt": "Blue_headed_Vireo"
+}

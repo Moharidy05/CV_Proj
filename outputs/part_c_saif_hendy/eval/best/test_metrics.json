@@ -1,0 +1,96 @@
+{
+  "map50": 0.9891551946506627,
+  "map75": 0.9430219721662272,
+  "map50_95": 0.8357740240457983,
+  "top1_mean_iou": 0.9062674442846929,
+  "top1_acc_iou50": 0.9903225806451613,
+  "no_detection_rate": 0.0,
+  "precision_iou50_s50": 0.9855769230769231,
+  "recall_iou50_s50": 0.9919354838709677,
+  "f1_iou50_s50": 0.9887459807073956,
+  "max_recall_iou50": 0.9951612903225806,
+  "ms_per_image": 17.940544838682165,
+  "split": "test",
+  "protocol": "da_safe",
+  "manifest": {
+    "csv": "splits/part_d_a_safe_detector/final_detector_test.csv",
+    "sha256": "7a76a5d978087b2ab7ee41de1191ba278a260c08d95488885d5a2bd353b01177",
+    "images": 620
+  },
+  "num_images": 620,
+  "partial": false,
+  "checkpoint": "outputs\\part_c\\runs\\20261216-031112_local-da-safe\\checkpoints\\best.pth",
+  "checkpoint_protocol": "da_safe",
+  "run_id": "20261216-031112_local-da-safe",
+  "device": "cuda",
+  "total_eval_time_s": 17.6,
+  "top1_score": {
+    "min": 0.5985,
+    "p01": 0.9816,
+    "p05": 0.9947,
+    "median": 0.9998,
+    "n_below_0.5": 0,
+    "n_below_0.85": 3,
+    "n_below_0.9": 3,
+    "lowest": [
+      {
+        "image_path": "Birds\\images\\Caspian_Tern\\Caspian_Tern_0097_145923.jpg",
+        "score": 0.5985,
+        "iou": 0.2432
+      },
+      {
+        "image_path": "Birds\\images\\Orange_crowned_Warbler\\Orange_Crowned_Warbler_0021_168263.jpg",
+        "score": 0.6288,
+        "iou": 0.4461
+      },
+      {
+        "image_path": "Birds\\images\\Mourning_Warbler\\Mourning_Warbler_0057_795342.jpg",
+        "score": 0.7981,
+        "iou": 0.5174
+      },
+      {
+        "image_path": "Birds\\images\\Magnolia_Warbler\\Magnolia_Warbler_0095_166098.jpg",
+        "score": 0.9351,
+        "iou": 0.7336
+      },
+      {
+        "image_path": "Birds\\images\\Mourning_Warbler\\Mourning_Warbler_0018_795386.jpg",
+        "score": 0.943,
+        "iou": 0.868
+      },
+      {
+        "image_path": "Birds\\images\\Prothonotary_Warbler\\Prothonotary_Warbler_0100_174539.jpg",
+        "score": 0.9473,
+        "iou": 0.7706
+      },
+      {
+        "image_path": "Birds\\images\\Groove_billed_Ani\\Groove_Billed_Ani_0007_1615.jpg",
+        "score": 0.9812,
+        "iou": 0.7613
+      },
+      {
+        "image_path": "Birds\\images\\Crested_Auklet\\Crested_Auklet_0067_785249.jpg",
+        "score": 0.9833,
+        "iou": 0.8879
+      },
+      {
+        "image_path": "Birds\\images\\Green_Violetear\\Green_Violetear_0025_795692.jpg",
+        "score": 0.9835,
+        "iou": 0.8491
+      },
+      {
+        "image_path": "Birds\\images\\Black_billed_Cuckoo\\Black_Billed_Cuckoo_0054_26313.jpg",
+        "score": 0.9836,
+        "iou": 0.4199
+      }
+    ]
+  },
+  "crop_score_thr": 0.0,
+  "crop_at_frozen_thr": {
+    "score_thr": 0.0,
+    "kept_frac": 1.0,
+    "kept_acc_iou50": 0.9903225806451613,
+    "used_mean_iou": 0.9062674442846929,
+    "used_acc_iou50": 0.9903225806451613
+  }
+}

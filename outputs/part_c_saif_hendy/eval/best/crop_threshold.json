@@ -1,0 +1,156 @@
+{
+  "crop_score_thr": 0.0,
+  "criterion": "max mean IoU(region used for the crop, GT box) on the da_safe calibration subset; below thr the full image is used; ties -> lowest thr",
+  "split": "calibration",
+  "manifest": {
+    "csv": "splits/part_d_a_safe_detector/crop_threshold_calibration.csv",
+    "sha256": "069666fe0c6056e553b5d77a8946b43e461f7281fbe282558b405cdc99f15365",
+    "images": 613
+  },
+  "num_images": 613,
+  "images_below_thr": 0,
+  "checkpoint": "outputs\\part_c\\runs\\20261216-031112_local-da-safe\\checkpoints\\best.pth",
+  "run_id": "20261216-031112_local-da-safe",
+  "sweep": [
+    {
+      "score_thr": 0.0,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.05,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.1,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.15,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.2,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.25,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.3,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.35,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.4,
+      "kept_frac": 1.0,
+      "kept_acc_iou50": 0.9902120717781403,
+      "used_mean_iou": 0.9116012953331186,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.45,
+      "kept_frac": 0.99836867862969,
+      "kept_acc_iou50": 0.9918300653594772,
+      "used_mean_iou": 0.910996658718411,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.5,
+      "kept_frac": 0.99836867862969,
+      "kept_acc_iou50": 0.9918300653594772,
+      "used_mean_iou": 0.910996658718411,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.55,
+      "kept_frac": 0.99836867862969,
+      "kept_acc_iou50": 0.9918300653594772,
+      "used_mean_iou": 0.910996658718411,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.6,
+      "kept_frac": 0.99836867862969,
+      "kept_acc_iou50": 0.9918300653594772,
+      "used_mean_iou": 0.910996658718411,
+      "used_acc_iou50": 0.9902120717781403
+    },
+    {
+      "score_thr": 0.65,
+      "kept_frac": 0.9967373572593801,
+      "kept_acc_iou50": 0.9918166939443536,
+      "used_mean_iou": 0.909789993593296,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.7,
+      "kept_frac": 0.9967373572593801,
+      "kept_acc_iou50": 0.9918166939443536,
+      "used_mean_iou": 0.909789993593296,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.75,
+      "kept_frac": 0.9967373572593801,
+      "kept_acc_iou50": 0.9918166939443536,
+      "used_mean_iou": 0.909789993593296,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.8,
+      "kept_frac": 0.9967373572593801,
+      "kept_acc_iou50": 0.9918166939443536,
+      "used_mean_iou": 0.909789993593296,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.85,
+      "kept_frac": 0.9967373572593801,
+      "kept_acc_iou50": 0.9918166939443536,
+      "used_mean_iou": 0.909789993593296,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.9,
+      "kept_frac": 0.9934747145187602,
+      "kept_acc_iou50": 0.9950738916256158,
+      "used_mean_iou": 0.9086355883719287,
+      "used_acc_iou50": 0.9885807504078303
+    },
+    {
+      "score_thr": 0.95,
+      "kept_frac": 0.9869494290375204,
+      "kept_acc_iou50": 0.996694214876033,
+      "used_mean_iou": 0.9055339703989651,
+      "used_acc_iou50": 0.9836867862969005
+    }
+  ]
+}

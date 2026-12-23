@@ -1,0 +1,6 @@
+rank,candidate,num_images,similarity,sim_cropped,sim_segmented
+1,Blue_headed_Vireo,3,0.7318,0.843,0.6206
+2,Warbling_Vireo,3,0.3847,0.4171,0.3523
+3,Pine_Grosbeak,3,0.0616,0.2435,-0.1204
+4,Scissor_tailed_Flycatcher,3,-0.0001,0.2108,-0.211
+5,Brandt_Cormorant,3,-0.0455,0.1265,-0.2176

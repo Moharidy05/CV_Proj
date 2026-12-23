@@ -1,0 +1,115 @@
+{
+  "run_id": "20261213-231635_scratch-r18",
+  "seed": 42,
+  "workers": 0,
+  "max_per_class": null,
+  "s1_epochs": 100,
+  "s1_batch": 64,
+  "s1_lr": 0.1,
+  "s1_wd": 0.0005,
+  "s1_warmup_epochs": 3,
+  "s1_head": "cosine",
+  "s1_scale": 16.0,
+  "s1_margin": 0.2,
+  "s1_label_smoothing": 0.1,
+  "s2_epochs": 20,
+  "s2_episodes": 200,
+  "s2_way": 5,
+  "s2_shot": 5,
+  "s2_query": 10,
+  "s2_lr": 0.005,
+  "s2_wd": 0.0005,
+  "s2_temp_init": 10.0,
+  "eval_episodes": 600,
+  "eval_query": 15,
+  "eval_batch": 128,
+  "amp": true,
+  "protocol": "da_fewshot_v1",
+  "data": {
+    "protocol": "da_fewshot_v1",
+    "seed": 42,
+    "manifests": {
+      "train_csv": {
+        "path": "splits/part_d_bird_fewshot_train.csv",
+        "sha256": "507138d565cabd243cf07d4198b6349999ba80eae4b858401c8c235f1eadb81a"
+      },
+      "val_csv": {
+        "path": "splits/part_d_bird_fewshot_val.csv",
+        "sha256": "183ad47909ce9a37117738d461479f45339023877744efe9fac716be9ec6e0ea"
+      },
+      "crops_csv": {
+        "path": "outputs/part_c/runs/20261210-033950_da-safe-e10/fewshot_crops/detected_crops.csv",
+        "sha256": "f81180583689bd574f8184fe17f0bcbfd92b90df145f534a547bd381abd79d65"
+      }
+    },
+    "crops_detector_run": "20261210-033950_da-safe-e10",
+    "counts": {
+      "train_base": {
+        "species": 130,
+        "images": 7613
+      },
+      "val_internal": {
+        "species": 26,
+        "images": 1525
+      },
+      "val_official": {
+        "species": 39,
+        "images": 2293
+      }
+    },
+    "val_internal_species": [
+      "American_Redstart",
+      "American_Three_toed_Woodpecker",
+      "Bank_Swallow",
+      "Barn_Swallow",
+      "Brewer_Sparrow",
+      "Bronzed_Cowbird",
+      "Caspian_Tern",
+      "Chipping_Sparrow",
+      "Chuck_will_Widow",
+      "European_Goldfinch",
+      "Field_Sparrow",
+      "Green_tailed_Towhee",
+      "Lazuli_Bunting",
+      "Painted_Bunting",
+      "Pileated_Woodpecker",
+      "Pine_Warbler",
+      "Red_breasted_Merganser",
+      "Red_cockaded_Woodpecker",
+      "Red_headed_Woodpecker",
+      "Rose_breasted_Grosbeak",
+      "Sage_Thrasher",
+      "Swainson_Warbler",
+      "White_breasted_Nuthatch",
+      "White_crowned_Sparrow",
+      "Winter_Wren",
+      "Yellow_bellied_Flycatcher"
+    ],
+    "train_base_species_sha256": "533179a45f25f6318906c62506c64e88439111323524125f6d78d9ec22a717a9"
+  },
+  "model": {
+    "arch": "resnet18",
+    "embedding_dim": 512,
+    "embedding": "L2-normalised global-average-pool",
+    "input": "pad_to_square -> 224x224 RGB crop",
+    "init_check": {
+      "arch": "resnet18",
+      "weights": null,
+      "init": "torchvision default (Kaiming normal for conv, BN weight 1 / bias 0, linear default)",
+      "pretrained_weights_loaded": 0,
+      "bn_stats_fresh": true,
+      "matches_seeded_weights_none_build": true,
+      "encoder_params": 11176512
+    }
+  },
+  "selection_metric": "mean of 5-way 1-shot and 5-way 5-shot accuracy on val_internal",
+  "env": {
+    "python": "3.11.9",
+    "torch": "2.6.0+cu124",
+    "torchvision": "0.21.0+cu124",
+    "device": "cuda",
+    "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "commit": "7476cf5f903f1f3b726bb864912c419201f8ded7",
+    "dirty_worktree": true
+  }
+}

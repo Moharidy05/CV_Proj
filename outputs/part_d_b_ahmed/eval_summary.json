@@ -1,0 +1,33 @@
+{
+  "model_name": "resnet18_bird_fewshot_segmented",
+  "checkpoint": "D:\\Computer Vision Project\\checkpoints\\bird_fewshot_segmented_best.pth",
+  "val_predictions_csv": "D:\\Computer Vision Project\\outputs\\bird_fewshot_segmented_val_predictions.csv",
+  "split": {
+    "train_images": 9138,
+    "val_images": 2293,
+    "train_pct": 79.94,
+    "val_pct": 20.06,
+    "train_species": 156,
+    "val_species": 39,
+    "species_overlap": 0
+  },
+  "total_train_time_sec": 2095.72,
+  "val_infer_time_sec": 19.008,
+  "val_infer_ms_per_image": 8.29,
+  "val_samples": 2293,
+  "best": {
+    "stage": "stage2_proto",
+    "epoch": 5,
+    "val_infer_sec": 19.071,
+    "val_1shot_acc": 0.8426,
+    "val_1shot_ci95": 0.0076,
+    "val_5shot_acc": 0.9343,
+    "val_5shot_ci95": 0.0039,
+    "no_match_thr": 0.37,
+    "open_set_acc": 0.735,
+    "open_set_f1": 0.6953,
+    "open_set_precision": 0.7028,
+    "open_set_recall": 0.688,
+    "closed_set_top1": 0.843
+  }
+}

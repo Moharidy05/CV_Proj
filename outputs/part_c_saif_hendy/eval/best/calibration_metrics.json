@@ -1,0 +1,89 @@
+{
+  "map50": 0.9900503165070605,
+  "map75": 0.9507074307199797,
+  "map50_95": 0.8444575859991523,
+  "top1_mean_iou": 0.9116012953331186,
+  "top1_acc_iou50": 0.9902120717781403,
+  "no_detection_rate": 0.0,
+  "precision_iou50_s50": 0.9886178861788618,
+  "recall_iou50_s50": 0.9918433931484503,
+  "f1_iou50_s50": 0.9902280130293161,
+  "max_recall_iou50": 0.9967373572593801,
+  "ms_per_image": 18.375260522031226,
+  "split": "calibration",
+  "protocol": "da_safe",
+  "manifest": {
+    "csv": "splits/part_d_a_safe_detector/crop_threshold_calibration.csv",
+    "sha256": "069666fe0c6056e553b5d77a8946b43e461f7281fbe282558b405cdc99f15365",
+    "images": 613
+  },
+  "num_images": 613,
+  "partial": false,
+  "checkpoint": "outputs\\part_c\\runs\\20261216-031112_local-da-safe\\checkpoints\\best.pth",
+  "checkpoint_protocol": "da_safe",
+  "run_id": "20261216-031112_local-da-safe",
+  "device": "cuda",
+  "total_eval_time_s": 17.7,
+  "top1_score": {
+    "min": 0.4294,
+    "p01": 0.9392,
+    "p05": 0.9964,
+    "median": 0.9998,
+    "n_below_0.5": 1,
+    "n_below_0.85": 2,
+    "n_below_0.9": 4,
+    "lowest": [
+      {
+        "image_path": "Birds\\images\\Pileated_Woodpecker\\Pileated_Woodpecker_0025_180253.jpg",
+        "score": 0.4294,
+        "iou": 0.4888
+      },
+      {
+        "image_path": "Birds\\images\\Blue_Jay\\Blue_Jay_0089_61521.jpg",
+        "score": 0.622,
+        "iou": 0.8141
+      },
+      {
+        "image_path": "Birds\\images\\Chipping_Sparrow\\Chipping_Sparrow_0005_108931.jpg",
+        "score": 0.8696,
+        "iou": 0.4671
+      },
+      {
+        "image_path": "Birds\\images\\Groove_billed_Ani\\Groove_Billed_Ani_0076_1661.jpg",
+        "score": 0.8978,
+        "iou": 0.4782
+      },
+      {
+        "image_path": "Birds\\images\\Orange_crowned_Warbler\\Orange_Crowned_Warbler_0007_167545.jpg",
+        "score": 0.9014,
+        "iou": 0.6051
+      },
+      {
+        "image_path": "Birds\\images\\Laysan_Albatross\\Laysan_Albatross_0075_668.jpg",
+        "score": 0.9188,
+        "iou": 0.8728
+      },
+      {
+        "image_path": "Birds\\images\\Dark_eyed_Junco\\Dark_Eyed_Junco_0096_68514.jpg",
+        "score": 0.9382,
+        "iou": 0.5486
+      },
+      {
+        "image_path": "Birds\\images\\Red_winged_Blackbird\\Red_Winged_Blackbird_0042_3635.jpg",
+        "score": 0.9462,
+        "iou": 0.407
+      },
+      {
+        "image_path": "Birds\\images\\Green_Jay\\Green_Jay_0003_65767.jpg",
+        "score": 0.965,
+        "iou": 0.4653
+      },
+      {
+        "image_path": "Birds\\images\\Olive_sided_Flycatcher\\Olive_Sided_Flycatcher_0078_30752.jpg",
+        "score": 0.975,
+        "iou": 0.4496
+      }
+    ]
+  },
+  "crop_score_thr": 0.0
+}

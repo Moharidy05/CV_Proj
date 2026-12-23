@@ -1,0 +1,17 @@
+=== Part C training 20261216-031112_local-da-safe started 2026-12-16 03:12:07 ===
+run_dir=D:\Computer Vision Project\outputs\part_c\runs\20261216-031112_local-da-safe
+protocol=da_safe | train=7308 selection(val)=597 | calibration and test subsets are not loaded
+device=cuda | train=7308 val=597 | epochs=6 batch=4 lr=0.01 seed=42 | pretrained=COCO_V1 | trainable params=18,930,229
+Epoch 01/6 | lr 0.010000 (warm-up from 0.000033) | train 406s val 49s | loss 0.9438 (cls 0.309 box 0.613 obj 0.015 rpn 0.006) | mAP50 0.9768 mAP50-95 0.6870 | P 0.9122 R 0.9749 @score0.5 | top1 IoU 0.8301 acc@0.5 0.9631 | 22.8 ms/img
+  -> new best (mAP50-95 0.6870) saved to checkpoints/best.pth
+Epoch 02/6 | lr 0.009337 | train 352s val 38s | loss 0.8997 (cls 0.286 box 0.599 obj 0.010 rpn 0.005) | mAP50 0.9876 mAP50-95 0.7074 | P 0.9421 R 0.9816 @score0.5 | top1 IoU 0.8426 acc@0.5 0.9782 | 18.7 ms/img
+  -> new best (mAP50-95 0.7074) saved to checkpoints/best.pth
+Epoch 03/6 | lr 0.007525 | train 339s val 33s | loss 0.8230 (cls 0.258 box 0.553 obj 0.007 rpn 0.004) | mAP50 0.9886 mAP50-95 0.7613 | P 0.9595 R 0.9933 @score0.5 | top1 IoU 0.8722 acc@0.5 0.9849 | 16.8 ms/img
+  -> new best (mAP50-95 0.7613) saved to checkpoints/best.pth
+Epoch 04/6 | lr 0.005050 | train 343s val 34s | loss 0.7262 (cls 0.217 box 0.501 obj 0.005 rpn 0.003) | mAP50 0.9894 mAP50-95 0.7809 | P 0.9688 R 0.9883 @score0.5 | top1 IoU 0.8836 acc@0.5 0.9883 | 17.6 ms/img
+  -> new best (mAP50-95 0.7809) saved to checkpoints/best.pth
+Epoch 05/6 | lr 0.002575 | train 334s val 32s | loss 0.5740 (cls 0.162 box 0.407 obj 0.003 rpn 0.002) | mAP50 0.9898 mAP50-95 0.8343 | P 0.9834 R 0.9916 @score0.5 | top1 IoU 0.9055 acc@0.5 0.9899 | 16.5 ms/img
+  -> new best (mAP50-95 0.8343) saved to checkpoints/best.pth
+Epoch 06/6 | lr 0.000763 | train 339s val 33s | loss 0.4475 (cls 0.118 box 0.325 obj 0.002 rpn 0.002) | mAP50 0.9895 mAP50-95 0.8564 | P 0.9883 R 0.9933 @score0.5 | top1 IoU 0.9168 acc@0.5 0.9916 | 16.3 ms/img
+  -> new best (mAP50-95 0.8564) saved to checkpoints/best.pth
+=== 20261216-031112_local-da-safe finished in 39.3 min | best selection-subset mAP50-95 0.8564 (epoch 6) ===
