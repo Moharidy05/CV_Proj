@@ -18,6 +18,9 @@ from src.data.preprocessing import apply_seg_mask, load_rgb
 from src.part_b_segmentation.model import ResNet34UNet
 
 
+default_ckpt_path = project_root / "checkpoints" / "part_b_yousef_resnet34_unet_best.pth"
+_legacy_ckpt_path = project_root / "checkpoints" / "best_segmentation_model.pth"  # name written by train.py
+
 CLASS_COLORS = np.array(
     [
         [0, 0, 0],
@@ -34,7 +37,8 @@ STD_NP = np.array(imagenet_std, dtype=np.float32)
 
 def load_segmentation_model(checkpoint_path=None, device=None):
     if checkpoint_path is None:
-        checkpoint_path = project_root / "checkpoints" / "best_segmentation_model.pth"
+        use_legacy = not default_ckpt_path.is_file() and _legacy_ckpt_path.is_file()
+        checkpoint_path = _legacy_ckpt_path if use_legacy else default_ckpt_path
     device = device or torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = ResNet34UNet(num_classes=len(seg_class_map), pretrained=False).to(device)
     checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
